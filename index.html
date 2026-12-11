@@ -22,7 +22,7 @@
    COLOUR blanco papel, tinta azul-negra, ampliación azul, norma magenta, ámbar/rojo para lo que no cumple
    TYPE Archivo 800 títulos + Archivo / Archivo Narrow para cotas
    LAYOUT laptop: lámina a la izquierda, estado, controles y texto a la derecha; teléfono: estado, lámina, controles, texto */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e151b);--ink:light-dark(#14202b,#e4ebf1);--mute:light-dark(#566472,#97a7b5);--rule:light-dark(#d5dde4,#2a3742);--panel:light-dark(#f3f6f9,#141f28);--p1:light-dark(#aeb9c4,#4a5867);--p1f:light-dark(#eef1f4,#18232c);--p2:light-dark(#1f5fbf,#6ea8ff);--p2f:light-dark(#e3edfb,#16304f);--ras:light-dark(#d6127e,#ff5ab0);--warn:light-dark(#b47400,#f2b33d);--bad:light-dark(#c62f2f,#ff6b6b);--ok:light-dark(#11804f,#4cd59a);--esc:light-dark(#d9701a,#ff9d4a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e151b);--ink:light-dark(#14202b,#e4ebf1);--mute:light-dark(#566472,#97a7b5);--rule:light-dark(#d5dde4,#2a3742);--panel:light-dark(#f3f6f9,#141f28);--p1:light-dark(#aeb9c4,#4a5867);--p1f:light-dark(#eef1f4,#18232c);--p2:light-dark(#1f5fbf,#6ea8ff);--p2f:light-dark(#e3edfb,#16304f);--ras:light-dark(#d6127e,#ff5ab0);--warn:light-dark(#b47400,#f2b33d);--bad:light-dark(#c62f2f,#ff6b6b);--ok:light-dark(#11804f,#4cd59a);--esc:light-dark(#d9701a,#ff9d4a);--pm:light-dark(#770e1e,#ff8a9a)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -140,6 +140,23 @@ a{color:var(--p2)}
 .answer{border:1px solid var(--rule);border-left:6px solid var(--ras);border-radius:8px;padding:14px 16px;margin-top:14px;display:grid;gap:8px}
 .answer h3{margin:0;font-size:18px}
 .answer p{margin:0}
+.owner{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none;font:600 14px 'Archivo Narrow',sans-serif}
+.owner .pmk{width:30px;height:29px;flex:none}
+.owner span{color:var(--mute)}.owner b{color:var(--pm)}
+.tr-r{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.plate{background:#fcfbf8;border-radius:12px;padding:12px;display:grid;place-items:center;border:1px solid var(--rule)}
+.plate img{display:block;width:100%;height:auto}
+.hero .plate{width:132px}
+.snav .own{display:grid;gap:8px;margin:18px 8px 4px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:13px;text-decoration:none}
+.snav .own .plate{width:118px;padding:9px}
+.foot{border-top:1px solid var(--rule);padding:18px max(3vw,14px) 26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.foot .pmk{width:34px;height:33px;flex:none}
+.foot p{margin:0;max-width:70em}
+.foot a{color:var(--pm)}
+.about{display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr);gap:24px;align-items:start;margin-top:10px}
+.about .t p{margin:0 0 12px}
+.legal{border-left:6px solid var(--pm);background:var(--panel);border-radius:6px;padding:12px 14px}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}.about .plate{width:180px}.hero{grid-template-columns:minmax(0,1fr)}.hero .plate{display:none}.owner .tx{display:none}}
 @media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.snav{display:none}}
 @media(max-width:1150px){.g{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -148,16 +165,16 @@ a{color:var(--p2)}
 <body>
 <div class="top">
  <a class="brand" href="#inicio"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><path d="M124 92V404" stroke="#fff" stroke-opacity=".75" stroke-width="12" stroke-dasharray="24 18"/><path d="M232 300h170v104H232z" fill="#fff"/><path d="M255 189h154v118H255z" fill="#fff"/><path d="M269 203h126v97H269z" fill="#a9c9ff"/><path d="M250 202l82-74 82 74z" fill="#fff"/><path d="M262 338h40v66h-40zM330 334h46v34h-46z" fill="#1f5fbf"/><path d="M124 404L222 136" stroke="#ff5ab0" stroke-width="22" stroke-linecap="round"/><path d="M84 404h352" stroke="#fff" stroke-width="24" stroke-linecap="round"/></svg><span><b>Normativa para ampliar</b><small>P&amp;M Constructora · guía para clientes</small></span></a>
- <a class="chip" id="chip" href="#terreno"><i></i><span></span></a>
+ <div class="tr-r"><a class="owner" href="#acerca" title="Aplicación de P&amp;M Constructora"><svg class="pmk" viewBox="0 0 412 396" aria-hidden="true"><rect width="412" height="396" rx="58" fill="#770e1e"/><g fill="none" stroke="#fff" stroke-width="13"><rect x="68.5" y="72.5" width="192" height="178"/><circle cx="253" cy="233" r="106"/></g></svg><span class="tx"><span>Propiedad de</span> <b>P&amp;M Constructora</b></span></a><a class="chip" id="chip" href="#terreno"><i></i><span></span></a></div>
 </div>
 <div class="app">
 <nav class="snav" id="snav" aria-label="Temas"></nav>
 <main>
 <section class="view band" id="inicio"><div class="in">
 <div class="hero"><div><h1>¿Qué quieres revisar de tu ampliación?</h1>
-<p class="lead">Elige un tema. Cada uno abre una lámina con cotas que puedes mover, te dice si cumple y qué artículo lo exige. Los temas usan los datos de tu terreno, que puedes cambiar en la primera tarjeta.</p></div></div>
+<p class="lead">Elige un tema. Cada uno abre una lámina con cotas que puedes mover, te dice si cumple y qué artículo lo exige. Los temas usan los datos de tu terreno, que puedes cambiar en la primera tarjeta.</p></div><a class="plate" href="#acerca" title="Acerca de P&amp;M Constructora"><img src="logo-pm-constructora.jpg" alt="Logo de P&amp;M Constructora" width="520" height="542"></a></div>
 <div class="cards" id="cards"></div>
-<p class="note" style="margin-top:14px">Valores referenciales revisados en diciembre de 2026. Para cada terreno mandan el Certificado de Informaciones Previas (CIP) y el Plan Regulador vigente.</p>
+<p class="note" style="margin-top:14px">Aplicación de propiedad de P&amp;M Constructora, hecha para orientar a sus clientes. Valores referenciales revisados en diciembre de 2026. Para cada terreno mandan el Certificado de Informaciones Previas (CIP) y el Plan Regulador vigente.</p>
 </div></section>
 
 <section class="view band" id="terreno" hidden><div class="in">
@@ -330,8 +347,18 @@ a{color:var(--p2)}
 <li><a href="https://portalipt.minvu.cl/">Portal de Instrumentos de Planificación Territorial (MINVU)</a></li>
 </ul>
 </div></section>
+<section class="view band" id="acerca" hidden><div class="in">
+<h2>Acerca de P&amp;M Constructora</h2>
+<div class="about"><div class="plate"><img src="logo-pm-constructora.jpg" alt="Logo de P&amp;M Constructora" width="520" height="542"></div>
+<div class="t">
+<p>Esta aplicación es propiedad de <b>P&amp;M Constructora</b>, empresa constructora de La Serena y Coquimbo. La desarrolló para explicar a sus clientes, de forma simple y con esquemas que se pueden mover, qué pide la normativa chilena al ampliar una vivienda.</p>
+<p>Los textos, esquemas, cálculos, diseño e ícono de esta aplicación pertenecen a P&amp;M Constructora. Se pueden consultar y mostrar libremente, pero no copiar, modificar ni publicar como propios sin autorización de P&amp;M Constructora.</p>
+<p class="legal">© 2026 P&amp;M Constructora. Todos los derechos reservados.<br>La información es referencial. Para cada terreno mandan el Certificado de Informaciones Previas (CIP) y el Plan Regulador vigente, y cada proyecto lo firma y lo valida un profesional ante la Dirección de Obras Municipales.</p>
+</div></div>
+</div></section>
 </main>
 </div>
+<footer class="foot"><svg class="pmk" viewBox="0 0 412 396" aria-hidden="true"><rect width="412" height="396" rx="58" fill="#770e1e"/><g fill="none" stroke="#fff" stroke-width="13"><rect x="68.5" y="72.5" width="192" height="178"/><circle cx="253" cy="233" r="106"/></g></svg><p>© 2026 <b>P&amp;M Constructora</b>. Todos los derechos reservados. Esta aplicación y su contenido son propiedad de P&amp;M Constructora. <a href="#acerca">Acerca de</a></p></footer>
 
 <script>
 {
@@ -677,7 +704,8 @@ const IC={
  muro:'<path d="M4 35h32"/><rect x="18" y="5" width="4" height="30"/><path d="M6 35V17h10M24 35V12h10v23"/>',
  coeficientes:'<rect x="5" y="5" width="30" height="30"/><rect x="10" y="15" width="15" height="15"/><path d="M5 11h30"/>',
  permiso:'<path d="M10 4h14l6 6v26H10zM24 4v6h6M14 19h12M14 25h12M14 31h7"/>',
- fuentes:'<path d="M8 6h20a4 4 0 014 4v24H12a4 4 0 01-4-4zM12 30h20M8 30V10"/>'};
+ fuentes:'<path d="M8 6h20a4 4 0 014 4v24H12a4 4 0 01-4-4zM12 30h20M8 30V10"/>',
+ acerca:'<rect x="6" y="6" width="28" height="28" rx="5"/><rect x="11" y="11" width="12" height="11"/><circle cx="23" cy="22" r="7"/>'};
 const ITEMS=[
  ['terreno','Tu terreno','Zona, antejardín, coeficientes y medidas del sitio',''],
  ['zonas','Zonas del Plan Regulador','Valores de cada zona en La Serena y Coquimbo',''],
@@ -689,11 +717,12 @@ const ITEMS=[
  ['muro','Muro en el deslinde','Resistencia al fuego del muro divisorio','stE'],
  ['coeficientes','Coeficientes','Cuánto se puede cubrir y construir','stF'],
  ['permiso','Qué permiso pide','Obra menor, permiso o regularización',''],
- ['fuentes','Fuentes y alcance','Artículos, circulares y enlaces','']];
+ ['fuentes','Fuentes y alcance','Artículos, circulares y enlaces',''],
+ ['acerca','Acerca de P&amp;M Constructora','Quién hizo esta aplicación y a quién pertenece','']];
 const icon=id=>`<svg viewBox="0 0 40 40" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round">${IC[id]}</svg>`;
 const PL={ok:'Cumple',no:'Revisar',mid:'En duda',info:'Ver detalle'};
 $('cards').innerHTML=ITEMS.map(([id,t,sub])=>`<a class="card" href="#${id}"><span class="ic">${icon(id)}</span><b>${t}</b><span class="s">${sub}</span><em class="pill" data-p="${id}"></em></a>`).join('');
-$('snav').innerHTML=`<a href="#inicio" data-n="inicio">${icon('terreno').replace(IC.terreno,'<path d="M6 18l14-11 14 11M10 15v20h20V15"/>')}Inicio</a>`+ITEMS.map(([id,t])=>`<a href="#${id}" data-n="${id}">${icon(id)}<span>${t}</span><i class="dot" data-d="${id}"></i></a>`).join('');
+$('snav').innerHTML=`<a href="#inicio" data-n="inicio">${icon('terreno').replace(IC.terreno,'<path d="M6 18l14-11 14 11M10 15v20h20V15"/>')}Inicio</a>`+ITEMS.map(([id,t])=>`<a href="#${id}" data-n="${id}">${icon(id)}<span>${t}</span><i class="dot" data-d="${id}"></i></a>`).join('')+`<a class="own" href="#acerca">Aplicación de propiedad de<span class="plate"><img src="logo-pm-constructora.jpg" alt="P&amp;M Constructora" width="520" height="542"></span></a>`;
 ITEMS.forEach(([id,t],i)=>{const v=$(id);if(!v)return;const inn=v.querySelector('.in');
  inn.insertAdjacentHTML('afterbegin',`<div class="vbar"><a class="back" href="#inicio">‹ Todos los temas</a></div>`);
  const pv=ITEMS[i-1],nx=ITEMS[i+1];
