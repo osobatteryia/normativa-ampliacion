@@ -251,6 +251,10 @@ a{color:var(--p2)}
 <section class="view band" id="ventanas" hidden><div class="in">
 <h2>Ventanas hacia el vecino</h2>
 <p class="lead">Aquí se aplican dos normas a la vez: la OGUC, que revisa la Dirección de Obras al dar el permiso, y el Código Civil, que protege la privacidad del vecino. La ventana tiene que cumplir las dos.</p>
+<div class="answer" style="margin-bottom:14px"><h3>¿Y las ventanas del primer piso?</h3>
+<p>Piden lo mismo que en el segundo piso: <b>3,00 m del deslinde como mínimo</b> (4,00 m si el edificio pasa de 7 m de alto). La OGUC no tiene una regla más suave para el primer piso, y el Código Civil pide los mismos 3 m para cualquier ventana que dé vista al vecino.</p>
+<p>Un cierro o muro divisorio de 2 m entre las dos casas <b>no reduce</b> esa distancia. Si la fachada queda a menos de 3 m, va sin ventanas: entonces basta con 1,40 m si la casa mide hasta 3,5 m de alto, o 2,50 m si mide hasta 7 m.</p>
+<p>Las únicas salidas son una ventana en un muro adosado con permiso del vecino y considerada en el cálculo estructural, o un vano por sobre el muro de adosamiento con el borde a 1,80 m o más del piso.</p></div>
 <div class="g">
  <div class="figcol"><div class="cap"><span>Corte · vecino a la izquierda</span><span>arrastra ↔ el muro · ↕ el antepecho</span></div><div class="fig v" id="fD"><svg id="svD" role="img" aria-label="Corte con una ventana frente al deslinde"></svg></div>
  <ul class="verd" id="vdD"></ul></div>
@@ -260,6 +264,8 @@ a{color:var(--p2)}
   <li>En un muro propio junto al deslinde se pueden abrir ventanas solo para luz: con reja de hierro, malla de 3 cm o menos y el borde inferior a 3 m o más sobre el piso del recinto.</li>
   <li>En un muro medianero (compartido) no se abre ninguna ventana sin el consentimiento del vecino.</li>
   <li>OGUC: una fachada con ventanas va a 3,00 m del deslinde como mínimo, y a 4,00 m si el edificio pasa de 7 m de alto.</li>
+  <li>Esto vale igual en el primer piso. Tener un cierro o muro divisorio de 2 m al medio no cambia la distancia.</li>
+  <li>Una fachada sin ventanas puede ir más cerca: 1,40 m si el edificio mide hasta 3,5 m, y 2,50 m hasta 7 m.</li>
   <li>En adosamientos y muros medianeros, la OGUC acepta vanos con autorización del vecino y si el proyecto de estructuras los considera.</li>
  </ul>
  <p class="cite">Código Civil arts. 874, 875 y 878 · OGUC arts. 2.6.2 y 2.6.3</p></div>
@@ -538,11 +544,11 @@ function calcD(){const fl=(+S.wF-1)*PP,d=S.wD,s=S.wS,onD=d<=.05,med=onD&&S.wM===
  const cc=med?['no','Art. 874','En un muro medianero no se abre ventana sin consentimiento del vecino.']
   :S.wT==='luz'?(s>=3-.004?['ok','Art. 875','Ventana de luz: borde a '+f(s)+' m del piso, con reja de hierro y malla de 3 cm o menos.']:['no','Art. 875','Una ventana de luz necesita el borde inferior a 3,00 m del piso o más; está a '+f(s)+' m.'])
   :d>=3-.004?['ok','Art. 878','La ventana da vista a '+f(d)+' m del deslinde: cumple los 3,00 m.']:['no','Art. 878','Da vista al predio vecino a '+f(d)+' m; el mínimo son 3,00 m.'];
- const ex=S.wA&&s>=1.8-.004;
+ const lim=S.wF==='1'?2:1.8,ex=S.wA&&s>=lim-.004;
  const og=med?['mid','Art. 2.6.2','En muro medianero se aceptan vanos con autorización del vecino y si los considera el proyecto de estructuras.']
   :d>=req-.004?['ok','Art. 2.6.3','Fachada con vanos a '+f(d)+' m; el mínimo es '+f(req)+' m.']
-  :ex?['ok','Art. 2.6.2','En adosamiento, un vano con el borde a 1,80 m o más del piso no exige distanciamiento.']
-  :['no','Art. 2.6.3','Fachada con vanos a '+f(d)+' m del deslinde; se piden '+f(req)+' m'+(S.wA?' (o subir el borde a 1,80 m)':'')+'.'];
+  :ex?['ok','Art. 2.6.2',S.wF==='1'?'En adosamiento, un vano por sobre el muro de adosamiento (2,00 m como mínimo) y a 1,80 m o más del piso no exige distanciamiento.':'En adosamiento, un vano con el borde a 1,80 m o más del piso no exige distanciamiento.']
+  :['no','Art. 2.6.3','Fachada con vanos a '+f(d)+' m del deslinde; se piden '+f(req)+' m'+(S.wA?(S.wF==='1'?' (o subir el vano por sobre el muro de adosamiento, a 2,00 m o más)':' (o subir el borde a 1,80 m)'):'')+(S.wF==='1'?'. En el primer piso rige igual, aunque haya un cierro de 2 m.':'.')];
  return {fl,d,s,onD,med,req,cc,og}}
 function drawD(){const sv=$('svD'),W=sv.clientWidth,Ht=sv.clientHeight;if(!W||!Ht)return;
  const c=calcD(),yT=Math.max(7.2,S.wH+1.2);
