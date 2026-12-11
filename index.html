@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Normativa para ampliar una vivienda</title>
+<meta name="claude:search" content="Aplicación informativa de construcción con un menú de temas sobre las normas chilenas para ampliar una casa: antejardín, distanciamiento y rasante, adosamiento, ventanas hacia el vecino, ventanas altas, muro en el deslinde, coeficientes, zonas del plan regulador y tipo de permiso. Cada tema abre una lámina con cotas que se arrastran y una línea que dice si cumple, con el artículo citado. Se ve como una app de consulta técnica con tarjetas.">
+<link rel="icon" type="image/svg+xml" href="icono.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Normativa">
+<meta name="theme-color" content="#1f5fbf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE explicación técnica para un cliente: precisa, sobria, sin jerga sin traducir
+   IDEA un juego de láminas de plano técnico, una por norma, con cotas que se recalculan
+   PICTURE cortes y plantas grandes con la norma en magenta y lo que no cabe achurado en rojo
+   COLOUR blanco papel, tinta azul-negra, ampliación azul, norma magenta, ámbar/rojo para lo que no cumple
+   TYPE Archivo 800 títulos + Archivo / Archivo Narrow para cotas
+   LAYOUT laptop: lámina a la izquierda, estado, controles y texto a la derecha; teléfono: estado, lámina, controles, texto */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e151b);--ink:light-dark(#14202b,#e4ebf1);--mute:light-dark(#566472,#97a7b5);--rule:light-dark(#d5dde4,#2a3742);--panel:light-dark(#f3f6f9,#141f28);--p1:light-dark(#aeb9c4,#4a5867);--p1f:light-dark(#eef1f4,#18232c);--p2:light-dark(#1f5fbf,#6ea8ff);--p2f:light-dark(#e3edfb,#16304f);--ras:light-dark(#d6127e,#ff5ab0);--warn:light-dark(#b47400,#f2b33d);--bad:light-dark(#c62f2f,#ff6b6b);--ok:light-dark(#11804f,#4cd59a);--esc:light-dark(#d9701a,#ff9d4a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(24px,2.6vw,30px);line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
+.lead{margin:0;color:var(--mute);max-width:72ch}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font:600 14px 'Archivo Narrow',sans-serif;padding:8px 12px;border:1px solid var(--rule);border-radius:20px}
+nav.scroll a:hover{border-color:var(--p2)}
+.sec{border-top:1px solid var(--rule)}
+.g{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;margin-top:16px;align-items:start}
+.figcol{display:flex;flex-direction:column;gap:12px}
+.side{display:flex;flex-direction:column;gap:12px}
+.fig{position:relative;border:1px solid var(--rule);border-radius:6px;background:var(--bg);height:clamp(320px,36vw,460px)}
+.fig.sm{height:clamp(240px,24vw,320px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;user-select:none;cursor:grab}
+#fF>svg{cursor:default}
+.fig.v>svg{touch-action:none}
+.cap{display:flex;justify-content:space-between;gap:10px;font:600 14px 'Archivo Narrow',sans-serif;color:var(--mute);margin-bottom:-6px}
+svg text{font:500 13px 'Archivo Narrow',sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.status{border-left:6px solid var(--c,var(--ok));padding:10px 14px;font-size:17px;line-height:1.35;background:var(--bg);box-shadow:0 0 0 1px var(--rule) inset}
+.status b{color:var(--c,var(--ok))}
+.ctl{background:var(--panel);border-radius:6px;padding:14px;display:grid;gap:10px}
+.ctl label,.gl label{display:grid;gap:3px;font-size:14px;color:var(--mute)}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) 6.2em;gap:8px;align-items:center}
+.ck{display:flex!important;align-items:center;gap:10px;min-height:44px;color:var(--ink)!important;cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--p2);margin:0}
+input[type=number],select{font:16px Archivo,sans-serif;width:100%;padding:9px 8px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=range]{width:100%;height:44px;accent-color:var(--p2);margin:0}
+button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 14px;border-radius:5px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--p2)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin:0}
+.figs div{background:var(--bg);padding:9px 12px}
+.figs dt{font-size:13px;color:var(--mute)}
+.figs dd{margin:0;font:800 21px/1.2 Archivo,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.figs small{font:500 13px 'Archivo Narrow',sans-serif;color:var(--mute);display:block}
+.good{color:var(--ok)}.mid{color:var(--warn)}.no{color:var(--bad)}
+ul.t{margin:0;padding-left:1.1em;display:grid;gap:7px}
+ul.t li::marker{color:var(--mute)}
+.cite{font:600 14px 'Archivo Narrow',sans-serif;color:var(--ras);margin:0}
+.note{font-size:13px;color:var(--mute);margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+table.d{border-collapse:collapse;width:100%;font-size:15px}
+table.d th,table.d td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.d th:first-child,table.d td:first-child{text-align:left;white-space:normal}
+table.d tr.on td{background:color-mix(in srgb,var(--ras) 10%,var(--bg));font-weight:600}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;background:var(--panel);border-radius:6px;padding:14px;margin-top:14px}
+.gl .z{grid-column:span 2}
+.bar{display:grid;gap:4px}
+.bar .bt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bar .bt b{font:800 20px Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr{position:relative;height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
+.tr i{position:absolute;inset:0 auto 0 0;border-radius:7px}
+.verd{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.verd li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:8px 10px;background:var(--panel);border-radius:5px}
+.verd li b{font:700 14px 'Archivo Narrow',sans-serif}
+.steps{display:grid;gap:10px}
+.step{border:1px solid var(--rule);border-left:6px solid var(--c,var(--p2));border-radius:6px;padding:12px 14px}
+.step h3{margin:0 0 4px;font-size:18px}
+.step p{margin:0}
+a{color:var(--p2)}
+@media(max-width:900px){.gl .z{grid-column:1/-1}}
+@media(max-width:600px){.figs dd{font-size:18px}.verd li{grid-template-columns:minmax(0,1fr)}}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:10px max(3vw,14px);border-bottom:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-height:44px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{display:block;font:800 18px/1.1 Archivo,sans-serif}
+.brand small{display:block;font:600 13px 'Archivo Narrow',sans-serif;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid var(--rule);border-radius:20px;color:var(--ink);text-decoration:none;font:600 14px 'Archivo Narrow',sans-serif;background:var(--panel)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--p2);flex:none}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:0 auto}
+.snav{border-right:1px solid var(--rule);padding:14px 10px;position:sticky;top:65px;align-self:start;max-height:calc(100vh - 65px);overflow:auto}
+.snav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px}
+.snav a svg{width:24px;height:24px;flex:none;color:var(--mute)}
+.snav a:hover{background:var(--panel)}
+.snav a[aria-current]{background:var(--p2f);color:var(--p2);font-weight:600}
+.snav a[aria-current] svg{color:var(--p2)}
+.snav a .dot{margin-left:auto}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c,transparent)}
+.view .in{max-width:1180px}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--p2);text-decoration:none;font-weight:600}
+.pager{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px;margin-top:26px;border-top:1px solid var(--rule);padding-top:16px}
+.pager a{display:block;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;color:var(--ink);text-decoration:none}
+.pager a small{display:block;color:var(--mute);font-size:13px}
+.pager a:last-child:not(:first-child){text-align:right}
+.pager a:hover,.card:hover{border-color:var(--p2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:12px;margin-top:18px}
+.card{display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;padding:16px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;min-height:190px;transition:border-color .15s,transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .ic{width:52px;height:52px;border-radius:10px;background:var(--p2f);color:var(--p2);display:grid;place-items:center}
+.card .ic svg{width:34px;height:34px}
+.card b{font:800 19px/1.15 Archivo,sans-serif}
+.card span.s{color:var(--mute);font-size:15px;line-height:1.35}
+.pill{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:600 13px 'Archivo Narrow',sans-serif;color:var(--c,var(--mute));padding:3px 9px;border-radius:12px;background:color-mix(in srgb,var(--c,var(--mute)) 12%,var(--bg))}
+.pill:empty{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+.ztab{width:100%;border-collapse:collapse;font-size:15px}
+.ztab th,.ztab td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ztab th:first-child,.ztab td:first-child{text-align:left;white-space:normal}
+.ztab th{font:600 13px 'Archivo Narrow',sans-serif;color:var(--mute)}
+.ztab tr.on td{background:var(--p2f)}
+.ztab button{min-height:40px;padding:0 12px}
+.zw{overflow-x:auto;border:1px solid var(--rule);border-radius:8px}
+.zg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px;margin-top:14px}
+.zg h3{margin:0 0 8px;font-size:19px}
+.answer{border:1px solid var(--rule);border-left:6px solid var(--ras);border-radius:8px;padding:14px 16px;margin-top:14px;display:grid;gap:8px}
+.answer h3{margin:0;font-size:18px}
+.answer p{margin:0}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}.snav{display:none}}
+@media(max-width:1150px){.g{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="top">
+ <a class="brand" href="#inicio"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1f5fbf"/><path d="M124 92V404" stroke="#fff" stroke-opacity=".75" stroke-width="12" stroke-dasharray="24 18"/><path d="M232 300h170v104H232z" fill="#fff"/><path d="M255 189h154v118H255z" fill="#fff"/><path d="M269 203h126v97H269z" fill="#a9c9ff"/><path d="M250 202l82-74 82 74z" fill="#fff"/><path d="M262 338h40v66h-40zM330 334h46v34h-46z" fill="#1f5fbf"/><path d="M124 404L222 136" stroke="#ff5ab0" stroke-width="22" stroke-linecap="round"/><path d="M84 404h352" stroke="#fff" stroke-width="24" stroke-linecap="round"/></svg><span><b>Normativa para ampliar</b><small>P&amp;M Constructora · guía para clientes</small></span></a>
+ <a class="chip" id="chip" href="#terreno"><i></i><span></span></a>
+</div>
+<div class="app">
+<nav class="snav" id="snav" aria-label="Temas"></nav>
+<main>
+<section class="view band" id="inicio"><div class="in">
+<div class="hero"><div><h1>¿Qué quieres revisar de tu ampliación?</h1>
+<p class="lead">Elige un tema. Cada uno abre una lámina con cotas que puedes mover, te dice si cumple y qué artículo lo exige. Los temas usan los datos de tu terreno, que puedes cambiar en la primera tarjeta.</p></div></div>
+<div class="cards" id="cards"></div>
+<p class="note" style="margin-top:14px">Valores referenciales revisados en diciembre de 2026. Para cada terreno mandan el Certificado de Informaciones Previas (CIP) y el Plan Regulador vigente.</p>
+</div></section>
+
+<section class="view band" id="terreno" hidden><div class="in">
+<h2>Tu terreno</h2>
+<p class="lead">Estos datos se usan en todos los temas. Elige la zona del Plan Regulador y se cargan sus valores, o escríbelos a mano desde el CIP.</p>
+<div class="gl" id="gl"></div>
+<p class="note" style="margin-top:8px">¿No sabes tu zona? Revisa el tema Zonas del Plan Regulador. El dato que vale para cada terreno es el del CIP que entrega la Dirección de Obras.</p>
+<div style="margin-top:14px"><button id="rst">Volver a los valores iniciales</button></div>
+</div></section>
+
+<section class="view band" id="zonas" hidden><div class="in">
+<h2>Zonas del Plan Regulador</h2>
+<p class="lead">Cada zona tiene su antejardín, cuánto del terreno se puede cubrir, cuánto se puede construir y una altura máxima. Toca Usar para cargar una zona en tu terreno.</p>
+<div class="zg" id="zg"></div>
+<div class="steps" style="margin-top:20px">
+ <div class="step"><h3>Cómo saber en qué zona está tu terreno</h3><p>Pide el Certificado de Informaciones Previas (CIP) en la Dirección de Obras de tu comuna, con el rol o la dirección de la propiedad. El CIP dice la zona y todas sus normas, y es el documento que vale para el permiso.</p></div>
+ <div class="step"><h3>El plano oficial de zonas</h3><p>Los planos de los planes reguladores están en el <a href="https://portalipt.minvu.cl/">Portal de Instrumentos de Planificación del MINVU</a>. El texto de cada zona está en la ordenanza de <a href="https://modulor.cl/planes-reguladores/la-serena/capitulo-3-zonificacion-y-normas-urbanisticas/">La Serena</a> y de <a href="https://modulor.cl/planes-reguladores/coquimbo/capitulo-3-zonificacion-y-normas-especificas/">Coquimbo</a>.</p></div>
+</div>
+<p class="note" style="margin-top:10px">Agrupamiento: A aislado, P pareado, C continuo, donde la ordenanza lo indica. Valores tomados de las ordenanzas publicadas; confirma su vigencia en la Dirección de Obras.</p>
+</div></section>
+
+
+<section class="view band" id="antejardin" hidden><div class="in">
+<h2>Antejardín</h2>
+<p class="lead">Es la franja entre el cierro de la calle (línea oficial) y la línea de edificación. Su profundidad la fija el Plan Regulador de cada comuna y ahí no se construye, salvo algunas excepciones.</p>
+<div class="g">
+ <div class="figcol"><div class="cap"><span>Planta · calle abajo</span><span>arrastra ↕</span></div><div class="fig v" id="fA"><svg id="svA" role="img" aria-label="Planta del terreno con antejardín y ampliación"></svg></div>
+ <div class="legend"><span><i style="background:var(--p2f);border:1px solid var(--p2)"></i>ampliación</span><span><i style="background:var(--p1f);border:1px solid var(--p1)"></i>casa existente</span><span><i style="background:color-mix(in srgb,var(--ok) 14%,var(--bg))"></i>antejardín</span><span><i style="background:repeating-linear-gradient(45deg,var(--esc) 0 1px,transparent 1px 5px)"></i>estacionamiento de visitas</span><span><i style="background:repeating-linear-gradient(45deg,var(--bad) 0 2px,transparent 2px 5px)"></i>no se permite</span></div></div>
+ <div class="side"><div class="status" id="stA"></div><div class="ctl" id="cA"></div><dl class="figs" id="fgA"></dl>
+ <ul class="t">
+  <li>La profundidad sale en el CIP del terreno. En las zonas residenciales de La Serena y Coquimbo suele ser 3 m, y en algunas 5 o 7 m.</li>
+  <li>Si el Plan Regulador no lo prohíbe, en el antejardín se acepta una caseta de portería, una pérgola u otra obra similar, y estacionamientos de visita en hasta un tercio del frente.</li>
+  <li>Un adosamiento nunca puede ocupar el antejardín.</li>
+  <li>La altura y la transparencia del cierro hacia la calle las fija el Plan Regulador.</li>
+ </ul>
+ <p class="cite">OGUC art. 1.1.2 (definición) y 2.5.8 · OGUC 2.6.2 y Circular DDU 414 (adosamiento) · Plan Regulador Comunal</p></div>
+</div></div></section>
+
+<section class="view band" id="distanciamiento" hidden><div class="in">
+<h2>Distanciamiento y rasante</h2>
+<p class="lead">Lo que no se adosa tiene que separarse del deslinde según su altura y según si tiene ventanas. Además debe quedar bajo la rasante, una línea imaginaria que sube desde el deslinde con un ángulo fijo.</p>
+<div class="g">
+ <div class="figcol"><div class="cap"><span>Corte · vecino a la izquierda</span><span>arrastra ↔ distancia · ↕ altura</span></div><div class="fig v" id="fB"><svg id="svB" role="img" aria-label="Corte con distanciamiento y rasante"></svg></div>
+ <table class="d" id="tbB"></table></div>
+ <div class="side"><div class="status" id="stB"></div><div class="ctl" id="cB"></div><dl class="figs" id="fgB"></dl>
+ <ul class="t">
+  <li>El ángulo de la rasante depende de la región: 70° de Coquimbo a La Araucanía y en la Metropolitana, 80° de Arica a Atacama y 60° del sur. Se traza desde el nivel de suelo natural en el deslinde. El Plan Regulador puede fijar otra.</li>
+  <li>Las partes que se acogen a adosamiento no cumplen distanciamiento ni rasante, porque tienen su propia regla.</li>
+  <li>Estanques, paneles o equipos de más de 2 m de alto sobre la cubierta cuentan como fachada sin ventanas.</li>
+ </ul>
+ <p class="cite">OGUC art. 2.6.3 (tabla y rasantes) · OGUC 2.6.2 inciso sexto · Circular DDU 352</p></div>
+</div></div></section>
+
+<section class="view band" id="adosamiento" hidden><div class="in">
+<h2>Adosamiento</h2>
+<p class="lead">Adosar es construir pegado al deslinde del vecino, sin separación. Se permite con un límite de largo, un límite de altura y un muro que resista el fuego.</p>
+<div class="g">
+ <div class="figcol">
+  <div class="cap"><span>Planta · calle a la izquierda, vecino arriba</span><span>arrastra ↔ el largo</span></div><div class="fig sm" id="fC"><svg id="svC" role="img" aria-label="Planta del adosamiento a lo largo del deslinde"></svg></div>
+  <div class="cap"><span>Corte transversal del adosamiento</span><span>arrastra ↕ el lado interior</span></div><div class="fig sm v" id="fC2"><svg id="svC2" role="img" aria-label="Corte del adosamiento con la envolvente de 45 grados"></svg></div>
+ </div>
+ <div class="side"><div class="status" id="stC"></div><div class="ctl" id="cC"></div><dl class="figs" id="fgC"></dl>
+ <ul class="t">
+  <li>Largo: hasta el 40 % del deslinde común. Si en ese deslinde ya hay una construcción pareada o continua, ese tramo se descuenta antes de calcular. Con autorización del vecino ante notario se puede pasar del 40 %.</li>
+  <li>Altura: máximo 3,50 m en el deslinde, y el volumen debe caber en una envolvente de 45° que parte a esa altura.</li>
+  <li>Muro de adosamiento de 2,00 m de alto como mínimo y resistencia F-60.</li>
+  <li>Las ventanas sobre ese muro con el borde inferior a menos de 1,80 m del piso deben cumplir el distanciamiento de la lámina anterior.</li>
+  <li>Un estacionamiento abierto y cubierto puede adosarse en todo el largo, menos en el antejardín, con cubierta de hasta 2,50 m.</li>
+  <li>En casas pareadas, la misma envolvente de 45° desde 3,50 m en el medianero se aplica al 2º piso que se amplía. Si la casa vecina ya tiene aprobado un muro más alto, se puede llegar hasta esa altura.</li>
+ </ul>
+ <p class="cite">OGUC art. 2.6.2 · Circular DDU 414 (cálculo del 40 %) · Circular DDU 148 (pareadas)</p></div>
+</div></div></section>
+
+<section class="view band" id="ventanas" hidden><div class="in">
+<h2>Ventanas hacia el vecino</h2>
+<p class="lead">Aquí se aplican dos normas a la vez: la OGUC, que revisa la Dirección de Obras al dar el permiso, y el Código Civil, que protege la privacidad del vecino. La ventana tiene que cumplir las dos.</p>
+<div class="g">
+ <div class="figcol"><div class="cap"><span>Corte · vecino a la izquierda</span><span>arrastra ↔ el muro · ↕ el antepecho</span></div><div class="fig v" id="fD"><svg id="svD" role="img" aria-label="Corte con una ventana frente al deslinde"></svg></div>
+ <ul class="verd" id="vdD"></ul></div>
+ <div class="side"><div class="status" id="stD"></div><div class="ctl" id="cD"></div>
+ <ul class="t">
+  <li>Código Civil: no se pueden tener ventanas, balcones, miradores o azoteas que den vista a habitaciones, patios o corrales del vecino a menos de 3 m. Se mide en horizontal desde lo más saliente de la ventana o balcón hasta el deslinde.</li>
+  <li>En un muro propio junto al deslinde se pueden abrir ventanas solo para luz: con reja de hierro, malla de 3 cm o menos y el borde inferior a 3 m o más sobre el piso del recinto.</li>
+  <li>En un muro medianero (compartido) no se abre ninguna ventana sin el consentimiento del vecino.</li>
+  <li>OGUC: una fachada con ventanas va a 3,00 m del deslinde como mínimo, y a 4,00 m si el edificio pasa de 7 m de alto.</li>
+  <li>En adosamientos y muros medianeros, la OGUC acepta vanos con autorización del vecino y si el proyecto de estructuras los considera.</li>
+ </ul>
+ <p class="cite">Código Civil arts. 874, 875 y 878 · OGUC arts. 2.6.2 y 2.6.3</p></div>
+</div></div></section>
+
+<section class="view band" id="ventanas-altas" hidden><div class="in">
+<h2>Ventanas altas en el 2º piso</h2>
+<p class="lead">Una ventana con el borde inferior sobre 1,80 m del piso no deja mirar hacia abajo. Aun así, la OGUC la libera del distanciamiento solo en dos casos: en el techo y sobre un muro de adosamiento. En un muro común sigue pidiendo 3 m.</p>
+<div class="answer"><h3>Respuesta corta</h3>
+<p>En un muro vertical común del 2º piso, la altura del antepecho no cambia la distancia: con ventanas va a <b>3,00 m del deslinde</b>, o a 4,00 m si el edificio pasa de 7 m de alto. Si ese muro no tiene ventanas, puede ir a 2,50 m.</p>
+<p>A menos de 3 m solo se aceptan ventanas en el plano del techo con el borde sobre 1,80 m, o ventanas sobre un muro de adosamiento con el borde a 1,80 m o más. El Código Civil no tiene la regla de 1,80 m: ahí lo seguro es la ventana solo de luz, con el borde a 3 m del piso, reja de hierro y malla.</p></div>
+<div class="g">
+ <div class="figcol"><div class="cap"><span>Corte · vecino a la izquierda</span><span>arrastra ↔ el muro · ↕ el antepecho</span></div><div class="fig v" id="fX"><svg id="svX" role="img" aria-label="Corte de un segundo piso con una ventana alta frente al deslinde"></svg></div>
+ <div class="legend"><span><i style="background:var(--ras)"></i>línea de vista desde 1,60 m de altura de ojos</span><span><i style="background:var(--p2f);border:1px solid var(--p2)"></i>ampliación</span></div>
+ <ul class="verd" id="vdX"></ul></div>
+ <div class="side"><div class="status" id="stX"></div><div class="ctl" id="cX"></div><dl class="figs" id="fgX"></dl>
+ <ul class="t">
+  <li>Muro vertical común: con ventanas, 3,00 m hasta 7 m de alto y 4,00 m sobre 7 m. Sin ventanas, 2,50 m entre 3,5 y 7 m de alto.</li>
+  <li>Ventana en el techo o en un plano inclinado (lucarna o ventana de techo): si su borde inferior queda a más de 1,80 m del piso, no pide distanciamiento. El techo igual debe quedar bajo la rasante.</li>
+  <li>Ventana sobre un muro de adosamiento: con el borde a 1,80 m o más del piso no pide distanciamiento. El volumen tiene que caber en la envolvente de 45° que parte a 3,50 m en el deslinde.</li>
+  <li>Código Civil: a menos de 3 m del deslinde no puede haber ventanas que den vista al vecino. La ventana solo de luz lleva el borde a 3 m del piso, reja de hierro y malla de 3 cm o menos.</li>
+ </ul>
+ <p class="cite">OGUC art. 2.6.3 (vanos en techumbres y tabla) · OGUC art. 2.6.2 (privacidad sobre muro de adosamiento) · Código Civil arts. 875 y 878</p></div>
+</div></div></section>
+
+<section class="view band" id="muro" hidden><div class="in">
+<h2>Muro en el deslinde</h2>
+<p class="lead">El muro que separa una casa de la otra tiene que resistir el fuego un tiempo mínimo, que depende de cuántos pisos tiene la vivienda.</p>
+<div class="g">
+ <div class="figcol"><div class="cap"><span>Corte por el muro divisorio</span><span>arrastra ↕ la casa vecina</span></div><div class="fig v" id="fE"><svg id="svE" role="img" aria-label="Corte por el muro divisorio entre dos casas"></svg></div></div>
+ <div class="side"><div class="status" id="stE"></div><div class="ctl" id="cE"></div><dl class="figs" id="fgE"></dl>
+ <ul class="t">
+  <li>F-60 quiere decir que el muro resiste 60 minutos de fuego. Se acredita con una solución del Listado Oficial de Comportamiento al Fuego o con un ensayo.</li>
+  <li>Casas aisladas, pareadas o continuas de hasta 2 pisos y 140 m²: basta F-15 en los elementos soportantes, siempre que el muro divisorio cumpla.</li>
+  <li>Si una ampliación hace que la vivienda pase a un tipo más exigente, solo la superficie sobre el límite tiene que cumplir el nuevo tipo.</li>
+  <li>Apoyarse, empotrar o intervenir el muro medianero requiere autorización escrita del vecino ante notario y un informe profesional sobre la estabilidad.</li>
+ </ul>
+ <p class="cite">OGUC arts. 4.3.3 (columna 4), 4.3.4 (tabla 1, habitacional), 4.3.5 y 4.3.14 · OGUC 2.6.2 · Circular DDU 148</p></div>
+</div></div></section>
+
+<section class="view band" id="coeficientes" hidden><div class="in">
+<h2>Coeficientes del Plan Regulador</h2>
+<p class="lead">El Plan Regulador limita cuánto del terreno se puede cubrir y cuántos m² se pueden construir en total. Una ampliación se suma a lo que ya existe.</p>
+<div class="g">
+ <div class="figcol"><div class="cap"><span>Planta del terreno a escala</span><span>huella existente + ampliación</span></div><div class="fig" id="fF"><svg id="svF" role="img" aria-label="Planta del terreno con la huella construida"></svg></div></div>
+ <div class="side"><div class="status" id="stF"></div><div class="ctl" id="cF"></div><div id="brF" style="display:grid;gap:12px"></div>
+ <ul class="t">
+  <li>Ocupación de suelo: superficie del 1er piso dividida por la superficie del terreno.</li>
+  <li>Constructibilidad: todos los m² construidos divididos por la superficie del terreno.</li>
+  <li>La Dirección de Obras calcula con las definiciones de la OGUC, que tienen reglas propias para terrazas, aleros y estacionamientos.</li>
+ </ul>
+ <p class="cite">OGUC art. 1.1.2 (definiciones) · Plan Regulador de La Serena, cap. III · Plan Regulador de Coquimbo, art. 13</p></div>
+</div></div></section>
+
+<section class="view band" id="permiso" hidden><div class="in">
+<h2>Qué permiso pide la ampliación</h2>
+<p class="lead">Según el tamaño y el tipo de obra cambia el trámite en la Dirección de Obras. Toda ampliación termina con su recepción, para que los m² nuevos queden en el rol.</p>
+<div class="g">
+ <div class="figcol"><div class="steps" id="stG"></div></div>
+ <div class="side"><div class="ctl" id="cG"></div>
+ <ul class="t">
+  <li>Sin permiso: mantención, pintura, pisos, muebles de cocina y tabiques no estructurales dentro de la vivienda.</li>
+  <li>Obra menor: ampliaciones de hasta 100 m². Se presentan planos de lo existente y lo nuevo, CIP vigente, especificaciones y presupuesto, y un informe de calculista si se toca la estructura.</li>
+  <li>Permiso de edificación: ampliaciones de más de 100 m².</li>
+  <li>Desde el 25 de abril de 2026, algunas obras, entre ellas ampliaciones de vivienda social o progresiva, se tramitan con una declaración jurada en vez de permiso.</li>
+ </ul>
+ <p class="cite">OGUC arts. 5.1.2, 5.1.4 y 5.1.6 · DS 10 (V. y U.) de 2026 y Circular DDU 542 · LGUC art. 130 (derechos)</p></div>
+</div></div></section>
+
+<section class="view band" id="fuentes" hidden><div class="in" style="display:grid;gap:10px">
+<h2>Fuentes y alcance</h2>
+<p class="note">Cifras referenciales, revisadas en diciembre de 2026. Para cada terreno mandan el CIP y el Plan Regulador vigente, y el proyecto lo firma y lo valida un profesional ante la Dirección de Obras. P&amp;M Constructora.</p>
+<ul class="t" style="margin-top:8px">
+<li><a href="https://www.bcn.cl/leychile/navegar?idNorma=8201">OGUC, texto oficial (Biblioteca del Congreso)</a></li>
+<li><a href="https://modulor.cl/oguc/titulo-2/capitulo-6/del-agrupamiento-de-los-edificios-y-su-relacion-con-el-suelo/">OGUC cap. 2.6: adosamientos, distanciamientos y rasantes</a></li>
+<li><a href="https://modulor.cl/oguc/titulo-2/capitulo-5/de-los-cierros-propiedades-abandonadas-lineas-de-edificacion-ochavos-y-antejardines/">OGUC cap. 2.5: cierros y antejardines</a></li>
+<li><a href="https://modulor.cl/oguc/titulo-4/capitulo-3/de-las-condiciones-de-seguridad-contra-incendio/">OGUC cap. 4.3: seguridad contra incendio</a></li>
+<li><a href="https://www.minvu.gob.cl/wp-content/uploads/2019/06/Cir148.pdf">Circular DDU 148: ampliación de viviendas pareadas</a></li>
+<li><a href="https://www.minvu.gob.cl/wp-content/uploads/2019/06/DDU-352.pdf">Circular DDU 352: adosamiento y equipos sobre 2 m</a></li>
+<li><a href="https://www.minvu.gob.cl/wp-content/uploads/2019/06/DDU-414.pdf">Circular DDU 414: cálculo del 40 % de adosamiento</a></li>
+<li><a href="https://www.minvu.gob.cl/wp-content/uploads/2026/04/DDU-542.pdf">Circular DDU 542: declaraciones juradas del DS 10 de 2026</a></li>
+<li><a href="https://www.bcn.cl/leychile/navegar?idNorma=172986">Código Civil, texto oficial (arts. 874 a 878)</a></li>
+<li><a href="https://modulor.cl/planes-reguladores/la-serena/capitulo-3-zonificacion-y-normas-urbanisticas/">Plan Regulador de La Serena, zonificación</a></li>
+<li><a href="https://modulor.cl/planes-reguladores/coquimbo/capitulo-3-zonificacion-y-normas-especificas/">Plan Regulador de Coquimbo, zonificación</a></li>
+<li><a href="https://portalipt.minvu.cl/">Portal de Instrumentos de Planificación Territorial (MINVU)</a></li>
+</ul>
+</div></section>
+</main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=(v,n=2)=>{const r=(+v).toFixed(n);return (/^-0\.?0*$/.test(r)?r.slice(1):r).replace('.',',')};
+const num=s=>parseFloat(String(s).replace(',','.'));
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ZONAS=[
+ ['ls1a','La Serena','ZU-1-A Residencial Mixto La Serena',3,.8,2,13,''],
+ ['ls1b','La Serena','ZU-1-B Residencial Mixto San Pedro',3,.8,2,11,''],
+ ['ls2b','La Serena','ZU-2-B',3,.65,3.5,22,''],
+ ['ls3','La Serena','ZU-3 Las Compañías, La Antena, La Florida',3,.7,2.8,13,'A, P'],
+ ['ls4a','La Serena','ZU-4-A Residencial Mixto Serena Sur',3,.6,2.4,14,''],
+ ['ls4b','La Serena','ZU-4-B',3,.6,3.5,22,''],
+ ['ls5a','La Serena','ZU-5-A Residencial Mixto Parcelas',5,.3,.4,9,''],
+ ['ls6a','La Serena','ZU-6-A',5,.18,.54,9,''],
+ ['cq3','Coquimbo','ZU3 Mixta Residencial 3',0,.7,4,30,'sin antejardín'],
+ ['cq4','Coquimbo','ZU4 Mixta Residencial 4',3,.7,3,18,'A, P'],
+ ['cq5','Coquimbo','ZU5 Mixta Residencial 5',3,.7,2.8,18,'A, P, C · subzona 5-1: 7 m, 5-2: 5 m de antejardín'],
+ ['cq6','Coquimbo','ZU6 Mixta Residencial 6',3,.5,2,15,''],
+ ['cq7','Coquimbo','ZU7 Mixta Residencial 7',5,.4,1.2,9,'A · subzona 7-1: 7 m de antejardín'],
+ ['cq8','Coquimbo','ZU8 Mixta Residencial 8',3,.5,3,21,''],
+ ['cq9','Coquimbo','ZU9 Mixta Residencial 9',3,.7,3.5,15,'A, P, C · subzona 9-1: 5 m de antejardín'],
+ ['otra','Otra','Otra comuna o zona (valores a mano)',3,.6,1.5,10.5,'']];
+const DEF={zona:'ls1a',ant:3,cos:.8,cas:2,hmax:13,ang:70,fr:10,fo:25,
+ a1:1.6,d2:1.6,h2:5.2,v2:false,
+ aT:'cerrado',aL:8,aS:4,aB:3,aHd:3.2,aHi:4.4,aP:0,aN:false,
+ wD:1.6,wS:0.9,wF:'2',wT:'vista',wM:'propio',wH:5.6,wA:false,
+ mP:'2',mH2:3.0,mC:false,
+ c1e:70,cte:110,c1n:18,c2n:30,cH:6.2,
+ tM:48,tT:'normal',tR:false,
+ xT:'fachada',xS:1.9,xD:1.8,xH:5.6,xL:false};
+const KEY='pm-normativa-ampliacion';
+let S={...DEF};
+try{const g=JSON.parse(localStorage.getItem(KEY)||'null');if(g&&typeof g==='object')for(const k in DEF)if(k in g&&typeof g[k]===typeof DEF[k])S[k]=g[k]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const PP=2.7;
+
+function fix(){const s=S;
+ s.fr=cl(s.fr,5,40);s.fo=cl(s.fo,8,80);s.ant=cl(s.ant,0,12);s.ang=cl(s.ang,30,85);s.cos=cl(s.cos,0,1);s.cas=cl(s.cas,0,20);s.hmax=cl(s.hmax,2,80);
+ s.a1=cl(s.a1,0,s.ant+2.5);s.d2=cl(s.d2,0,6);s.h2=cl(s.h2,2,12);
+ s.aS=cl(s.aS,s.ant,s.fo-.5);s.aL=cl(s.aL,0,s.fo-s.aS);s.aB=cl(s.aB,1,3);s.aHd=cl(s.aHd,1.5,4.5);s.aHi=cl(s.aHi,1.5,7);s.aP=cl(s.aP,0,s.fo-s.ant);
+ s.wD=cl(s.wD,0,6);s.wS=cl(s.wS,0,3.5);s.wH=cl(s.wH,(+s.wF-1)*PP+2.5,10);
+ s.mH2=cl(s.mH2,2.4,14);
+ s.xS=cl(s.xS,s.xT==='techo'?.8:0,3.2);s.xD=cl(s.xD,0,6);s.xH=cl(s.xH,PP+3,10);
+ ['c1e','cte','c1n','c2n','cH','tM'].forEach(k=>s[k]=Math.max(0,+s[k]||0));s.cte=Math.max(s.cte,s.c1e);}
+
+function mapper(W,H,x0,x1,y0,y1,pd){const s=Math.min((W-pd*2)/(x1-x0),(H-pd*2)/(y1-y0));const ox=(W-s*(x1-x0))/2,oy=(H-s*(y1-y0))/2;return {s,X:x=>ox+(x-x0)*s,Y:y=>oy+(y1-y)*s}}
+function kit(m){
+ const {X,Y,s}=m,n=v=>v.toFixed(1);
+ const pts=P=>P.map(([x,y])=>n(X(x))+','+n(Y(y))).join(' ');
+ const R=(x0,y0,x1,y1,st)=>`<rect x="${n(X(Math.min(x0,x1)))}" y="${n(Y(Math.max(y0,y1)))}" width="${n(Math.abs(x1-x0)*s)}" height="${n(Math.abs(y1-y0)*s)}" ${st}/>`;
+ const P=(a,st)=>`<polygon points="${pts(a)}" ${st}/>`;
+ const L=(x1,y1,x2,y2,st)=>`<line x1="${n(X(x1))}" y1="${n(Y(y1))}" x2="${n(X(x2))}" y2="${n(Y(y2))}" ${st}/>`;
+ const Tx=(x,y,t,st='',dx=0,dy=0)=>`<text x="${n(X(x)+dx)}" y="${n(Y(y)+dy)}" ${st}>${t}</text>`;
+ const dimH=(x1,x2,y,lab,col)=>{const a=X(Math.min(x1,x2)),b=X(Math.max(x1,x2)),yy=Y(y),w=lab.length*6.6+6;const fit=b-a>w;
+  return `<g style="stroke:${col};stroke-width:1.3"><line x1="${n(a)}" y1="${n(yy)}" x2="${n(b)}" y2="${n(yy)}"/><line x1="${n(a)}" y1="${n(yy-6)}" x2="${n(a)}" y2="${n(yy+6)}"/><line x1="${n(b)}" y1="${n(yy-6)}" x2="${n(b)}" y2="${n(yy+6)}"/></g><text x="${n(fit?(a+b)/2:b+6)}" y="${n(fit?yy-7:yy+4)}" text-anchor="${fit?'middle':'start'}" style="fill:${col};font-weight:600">${lab}</text>`};
+ const dimV=(x,y1,y2,lab,col,side=1)=>{const xx=X(x),a=Y(Math.max(y1,y2)),b=Y(Math.min(y1,y2));
+  return `<g style="stroke:${col};stroke-width:1.3"><line x1="${n(xx)}" y1="${n(a)}" x2="${n(xx)}" y2="${n(b)}"/><line x1="${n(xx-6)}" y1="${n(a)}" x2="${n(xx+6)}" y2="${n(a)}"/><line x1="${n(xx-6)}" y1="${n(b)}" x2="${n(xx+6)}" y2="${n(b)}"/></g><text x="${n(xx+side*7)}" y="${n((a+b)/2+4)}" text-anchor="${side>0?'start':'end'}" style="fill:${col};font-weight:600">${lab}</text>`};
+ return {X,Y,s,pts,R,P,L,Tx,dimH,dimV};
+}
+const DEFS=`<defs><pattern id="HL" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--bad);stroke-width:2"/></pattern><pattern id="HE" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--esc);stroke-width:1.2"/></pattern><pattern id="HG" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--p1);stroke-width:1.2"/></pattern></defs>`;
+const M={};
+const COL={ok:'var(--ok)',mid:'var(--warn)',no:'var(--bad)',info:'var(--p2)'};
+const VERD={};
+const ST=(id,k,html)=>{VERD[id]=k;const e=$(id);e.style.setProperty('--c',COL[k]);e.innerHTML=html};
+const FG=(id,rows)=>$(id).innerHTML=rows.map(([a,b,c,n])=>`<div><dt>${a}</dt><dd class="${c||''}">${b}</dd>${n?`<small>${n}</small>`:''}</div>`).join('');
+const tn=()=>Math.tan(S.ang*Math.PI/180);
+const reqDist=(H,v)=>H<=3.5?(v?3:1.4):H<=7?(v?3:2.5):4;
+
+/* ---------- Antejardín ---------- */
+function drawA(){const sv=$('svA'),W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
+ const ant=S.ant,fr=S.fr,yT=ant+10.5,yB=ant+3;
+ const m=mapper(W,H,-4.6,fr+2.2,-2.8,yT,6);M.A=m;const {R,L,Tx,dimV}=kit(m);
+ const ax0=fr-5.2,ax1=fr-1.2,inv=Math.max(0,ant-S.a1);
+ let o=DEFS;
+ o+=R(-4.6,-2.8,fr+2.2,0,'style="fill:var(--panel)"')+Tx(fr/2,-1.6,'Calle','text-anchor="middle" style="fill:var(--mute)"',0,4);
+ o+=R(0,0,fr,ant,'style="fill:color-mix(in srgb,var(--ok) 14%,var(--bg))"');
+ o+=R(0,0,fr/3,ant,'style="fill:url(#HE);opacity:.75"');
+ if(fr/3*m.s>70)o+=Tx(fr/6,ant/2,'visitas ≤ 1/3','text-anchor="middle" style="fill:var(--esc);font-weight:600"',0,4);
+ o+=L(0,0,0,yT,'style="stroke:var(--mute);stroke-dasharray:6 4"')+L(fr,0,fr,yT,'style="stroke:var(--mute);stroke-dasharray:6 4"');
+ o+=R(1,yB,fr-1,yT,'style="fill:var(--p1f);stroke:var(--p1);stroke-width:1.5"')+Tx(fr/2-1.5,yB+4,'Casa existente','text-anchor="middle"');
+ o+=R(ax0,S.a1,ax1,yB,'style="fill:var(--p2f);stroke:var(--p2);stroke-width:2.5"');
+ if(inv>0)o+=R(ax0,S.a1,ax1,ant,'style="fill:url(#HL);stroke:var(--bad);stroke-width:1.5"');
+ o+=Tx((ax0+ax1)/2,Math.max(S.a1,ant)+(yB-Math.max(S.a1,ant))/2,'Ampliación','text-anchor="middle" style="fill:var(--p2);font-weight:600"',0,4);
+ o+=L(-.4,0,fr+.4,0,'style="stroke:var(--ink);stroke-width:2.5"')+Tx(-4.5,0,'Línea oficial','',0,-5)+Tx(-4.5,0,'(cierro)','style="fill:var(--mute)"',0,11);
+ o+=L(-.4,ant,fr+.4,ant,'style="stroke:var(--ras);stroke-width:2;stroke-dasharray:8 5"')+Tx(-4.5,ant,'Línea de','style="fill:var(--ras);font-weight:600"',0,-20)+Tx(-4.5,ant,'edificación','style="fill:var(--ras);font-weight:600"',0,-5);
+ o+=dimV(fr+.55,0,ant,f(ant),'var(--ras)',1);
+ if(S.a1>.05)o+=dimV(ax0-.4,0,S.a1,f(S.a1),inv>0?'var(--bad)':'var(--ok)',-1);
+ sv.innerHTML=o;}
+function readA(){const inv=Math.max(0,S.ant-S.a1),dep=S.ant+3-S.a1;
+ if(inv>.004)ST('stA','no',`<b>No cumple.</b> La ampliación entra ${f(inv)} m en el antejardín. Hay que retroceder su frente hasta la línea de edificación.`);
+ else ST('stA','ok',`<b>Cumple.</b> El frente de la ampliación queda ${f(S.a1-S.ant)} m detrás de la línea de edificación.`);
+ FG('fgA',[['Antejardín (Plan Regulador)',f(S.ant)+' m','','según el CIP del terreno'],['Frente a la línea oficial',f(S.a1)+' m',inv>.004?'no':'good',''],['Fondo de la ampliación',f(dep)+' m','',f(dep*4,1)+' m² con 4 m de ancho'],['Visitas en antejardín',f(S.fr/3)+' m','','un tercio del frente de '+f(S.fr)]]);}
+
+/* ---------- Distanciamiento y rasante ---------- */
+function calcB(){const t=tn(),d=S.d2,H=S.h2,req=reqDist(H,S.v2);return {t,d,H,req,hR:d*t,dR:H/t,okD:d>=req-.004,okR:H<=d*t+.004}}
+function drawB(){const sv=$('svB'),W=sv.clientWidth,Ht=sv.clientHeight;if(!W||!Ht)return;
+ const c=calcB(),w=4,yT=12.6;
+ const m=mapper(W,Ht,-3.2,11.2,-.7,yT,6);M.B=m;const {R,P,L,Tx,dimH,dimV,X,Y}=kit(m);
+ const above=[[0,0],[yT/c.t,yT],[-9,yT],[-9,0]];
+ let o=DEFS+`<defs><clipPath id="cBa"><polygon points="${kit(m).pts(above)}"/></clipPath></defs>`;
+ o+=R(0,0,c.req,c.H+.4,'style="fill:color-mix(in srgb,var(--bad) 9%,var(--bg))"');
+ o+=L(-3.2,0,11.2,0,'style="stroke:var(--ink);stroke-width:2"');
+ o+=L(0,0,0,yT,'style="stroke:var(--mute);stroke-dasharray:6 4"')+Tx(0,yT,'Deslinde','text-anchor="middle"',0,14);
+ o+=R(-3.1,0,-.3,2.6,'style="fill:none;stroke:var(--p1);stroke-dasharray:5 4"')+Tx(-1.7,1.2,'Vecino','text-anchor="middle" style="fill:var(--mute)"');
+ o+=R(c.d,0,c.d+w,c.H,'style="fill:var(--p2f);stroke:var(--p2);stroke-width:2.5"');
+ o+=`<g clip-path="url(#cBa)">${R(c.d,0,c.d+w,c.H,'style="fill:url(#HL);stroke:var(--bad);stroke-width:1.5"')}</g>`;
+ o+=Tx(c.d+w/2,Math.min(c.H,c.hR)/2,'Ampliación','text-anchor="middle" style="fill:var(--p2);font-weight:600"',0,4);
+ if(c.H>3.6)for(let z=PP;z<c.H-.6;z+=PP)o+=L(c.d,z,c.d+w,z,'style="stroke:var(--p2);stroke-width:1;opacity:.5"');
+ const xe=Math.min(11.2,yT/c.t);
+ o+=L(0,0,xe,xe*c.t,'style="stroke:var(--ras);stroke-width:2.2"')+`<circle cx="${X(0)}" cy="${Y(0)}" r="4" style="fill:var(--ras)"/>`;
+ const yl=Math.min(yT-.8,xe*c.t-.6);
+ o+=Tx(yl/c.t,yl,'Rasante '+f(S.ang,0)+'°','text-anchor="end" style="fill:var(--ras);font-weight:600"',-8,0);
+ o+=L(c.req,0,c.req,c.H+.4,'style="stroke:var(--bad);stroke-width:1.4;stroke-dasharray:4 3"')+Tx(c.req,c.H+.4,'mín. '+f(c.req),'text-anchor="middle" style="fill:var(--bad);font-weight:600"',0,-6);
+ if(c.d>.03)o+=dimH(0,c.d,.55,f(c.d),c.okD?'var(--ok)':'var(--bad)');
+ o+=dimV(c.d+w+.35,0,c.H,f(c.H),'var(--p2)',1);
+ if(!c.okR)o+=dimV(c.d-.3,c.hR,c.H,'sobra '+f(c.H-c.hR),'var(--bad)',-1);
+ sv.innerHTML=o;}
+function readB(){const c=calcB(),k=c.okD&&c.okR?'ok':'no';
+ const L=[];if(!c.okD)L.push(`está a ${f(c.d)} m y se piden ${f(c.req)} m`);if(!c.okR)L.push(`la rasante corta ${f(c.H-c.hR)} m de la fachada`);
+ ST('stB',k,k==='ok'?`<b>Cumple.</b> En esa posición la rasante permite subir la fachada hasta ${f(c.hR)} m.`:`<b>No cumple:</b> ${L.join(' y ')}. ${c.okD?'':'Aléjala a '+f(Math.max(c.req,c.dR))+' m'}${!c.okD&&!c.okR?' o baja la altura.':c.okD?'Aléjala a '+f(c.dR)+' m o bájala a '+f(c.hR)+' m.':'.'}`);
+ FG('fgB',[['Distancia al deslinde',f(c.d)+' m',c.okD?'good':'no',''],['Mínimo exigido',f(c.req)+' m','',(S.v2?'con':'sin')+' ventanas, '+f(c.H)+' m de alto'],['Altura máx. por rasante',f(c.hR)+' m',c.okR?'good':'no','en la fachada, a '+f(c.d)+' m'],['Distancia mín. por rasante',f(c.dR)+' m','','para '+f(c.H)+' m de alto']]);
+ const rows=[['Hasta 3,50 m',3,1.4],['Sobre 3,50 y hasta 7,00 m',3,2.5],['Sobre 7,00 m',4,4]],on=c.H<=3.5?0:c.H<=7?1:2;
+ $('tbB').innerHTML=`<thead><tr><th>Altura de la edificación</th><th>Con vanos</th><th>Sin vanos</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===on?'on':''}"><td>${r[0]}</td><td>${f(r[1])} m</td><td>${f(r[2])} m</td></tr>`).join('')}</tbody>`;}
+
+/* ---------- Adosamiento ---------- */
+function calcC(){const est=S.aT==='estac',base=S.fo-S.aP,maxL=est||S.aN?S.fo-S.aS:.4*base,hLim=est?2.5:3.5,hiLim=est?2.5:3.5+S.aB;
+ return {est,base,maxL,hLim,hiLim,pct:base>0?S.aL/base*100:0,okL:S.aL<=maxL+.004,okH:S.aHd<=hLim+.004,okI:S.aHi<=hiLim+.004,muro:Math.max(2,S.aHd)}}
+function drawC(){const sv=$('svC'),W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
+ const c=calcC(),fo=S.fo,fr=S.fr,ant=S.ant,b=S.aB;
+ const m=mapper(W,H,-2,fo+1,-1.6,fr+1.8,6);M.C=m;const {R,L,Tx,dimH}=kit(m);
+ let o=DEFS;
+ o+=R(-2,-1.6,0,fr+1.8,'style="fill:var(--panel)"')+`<text transform="translate(${m.X(-1).toFixed(1)},${m.Y(fr/2).toFixed(1)}) rotate(-90)" text-anchor="middle" style="fill:var(--mute)">Calle</text>`;
+ o+=R(0,0,ant,fr,'style="fill:color-mix(in srgb,var(--ok) 14%,var(--bg))"');
+ if(ant*m.s>60)o+=Tx(ant/2,fr/2,'antejardín','text-anchor="middle" style="fill:var(--ok)"');
+ o+=R(0,0,fo,fr,'style="fill:none;stroke:var(--mute);stroke-width:1.2"');
+ o+=L(0,fr,fo,fr,'style="stroke:var(--ink);stroke-width:2.5"');
+ o+=R(ant+.5,1,Math.min(fo-.5,ant+11),fr-3.2,'style="fill:var(--p1f);stroke:var(--p1)"')+Tx(ant+5.5,(fr-2.2)/2,'Casa existente','text-anchor="middle" style="fill:var(--mute)"',0,4);
+ if(S.aP>0)o+=R(ant,fr,ant+S.aP,fr+.35,'style="fill:var(--p1)"')+Tx(ant+S.aP/2,fr+.35,'pareo existente','text-anchor="middle" style="fill:var(--mute)"',0,-4);
+ const x0=S.aS,x1=S.aS+S.aL,xm=Math.min(x1,S.aS+c.maxL);
+ if(S.aL>0)o+=R(x0,fr-b,x1,fr,'style="fill:var(--p2f);stroke:var(--p2);stroke-width:2.5"');
+ if(!c.okL)o+=R(xm,fr-b,x1,fr,'style="fill:url(#HL);stroke:var(--bad);stroke-width:1.5"');
+ if(!c.est&&!S.aN){const xl=S.aS+c.maxL;if(xl<=fo)o+=L(xl,fr-b-.5,xl,fr+.5,'style="stroke:var(--ras);stroke-width:2"')+Tx(xl,fr-b-.5,'40 %','text-anchor="middle" style="fill:var(--ras);font-weight:600"',0,14)}
+ if(S.aL>0)o+=dimH(x0,x1,fr+1.15,f(S.aL)+' m · '+f(c.pct,0)+' %',c.okL?'var(--ok)':'var(--bad)');
+ o+=dimH(0,fo,-.85,'deslinde común '+f(fo)+' m','var(--mute)');
+ sv.innerHTML=o;}
+function drawC2(){const sv=$('svC2'),W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
+ const c=calcC(),b=S.aB,yT=7.6;
+ const m=mapper(W,H,-2.4,6.6,-.5,yT,6);M.C2=m;const {R,P,L,Tx,dimV,pts}=kit(m);
+ const env=[[0,0],[0,3.5],[yT-3.5,yT],[12,yT],[12,0]],out=[[-9,-1],[0,-1],[0,3.5],[yT-3.5+1e-3,yT+.01],[-9,yT+1]];
+ const lim=c.est?[[0,0],[0,2.5],[12,2.5],[12,0]]:env;
+ let o=DEFS+`<defs><clipPath id="cC"><polygon points="${pts(lim)}"/></clipPath><clipPath id="cCo"><polygon points="${pts([[0,-1],[0,40],[20,40],[20,-1]])}"/></clipPath></defs>`;
+ o+=L(-2.4,0,6.6,0,'style="stroke:var(--ink);stroke-width:2"');
+ o+=R(-2.3,0,-.25,2.6,'style="fill:none;stroke:var(--p1);stroke-dasharray:5 4"')+Tx(-1.3,1.2,'Vecino','text-anchor="middle" style="fill:var(--mute)"');
+ const blk=[[0,0],[b,0],[b,S.aHi],[0,S.aHd]];
+ o+=P(blk,'style="fill:url(#HL);stroke:var(--bad);stroke-width:1.5"');
+ o+=`<g clip-path="url(#cC)">${P(blk,'style="fill:var(--p2f);stroke:var(--p2);stroke-width:2.5"')}</g>`;
+ o+=R(-.22,0,0,c.muro,'style="fill:var(--ink)"')+Tx(-.3,c.muro,'muro F-60','text-anchor="end" style="font-weight:600"',0,-4)+Tx(-.3,c.muro,'mín. 2,00','text-anchor="end" style="fill:var(--mute)"',0,12);
+ if(c.est)o+=L(0,2.5,6.4,2.5,'style="stroke:var(--ras);stroke-width:2.2"')+Tx(6.4,2.5,'cubierta máx. 2,50','text-anchor="end" style="fill:var(--ras);font-weight:600"',0,-6);
+ else{o+=`<polyline points="${pts([[0,0],[0,3.5],[yT-3.5,yT]])}" style="fill:none;stroke:var(--ras);stroke-width:2.2"/>`+`<circle cx="${m.X(0)}" cy="${m.Y(3.5)}" r="4" style="fill:var(--ras)"/>`;
+  o+=Tx(2.6,6.1,'envolvente 45°','style="fill:var(--ras);font-weight:600"',8,0);}
+ o+=Tx(b/2,Math.min(S.aHd,S.aHi)/2,'Adosado','text-anchor="middle" style="fill:var(--p2);font-weight:600"',0,4);
+ o+=dimV(b+.3,0,S.aHi,f(S.aHi),c.okI?'var(--p2)':'var(--bad)',1);
+ o+=dimV(.35,0,S.aHd,f(S.aHd),c.okH?'var(--p2)':'var(--bad)',1);
+ o+=L(0,0,0,yT,'style="stroke:var(--mute);stroke-dasharray:6 4"');
+ sv.innerHTML=o;}
+function readC(){const c=calcC(),bad=[];
+ if(!c.okL)bad.push(`el largo pasa ${f(S.aL-c.maxL)} m del máximo (${f(c.maxL)} m)`);
+ if(!c.okH)bad.push(`en el deslinde mide ${f(S.aHd)} m y el máximo es ${f(c.hLim)} m`);
+ if(!c.okI)bad.push(`el lado interior sale ${f(S.aHi-c.hiLim)} m de ${c.est?'la cubierta máxima':'la envolvente de 45°'}`);
+ ST('stC',bad.length?'no':'ok',bad.length?`<b>No cumple:</b> ${bad.join('; ')}.`:`<b>Cumple.</b> ${c.est?'El estacionamiento abierto puede ir en todo el largo fuera del antejardín.':S.aN?'Con autorización notarial del vecino el largo puede pasar del 40 %.':'Quedan '+f(c.maxL-S.aL)+' m de largo disponibles para adosar.'}`);
+ FG('fgC',[['Largo adosado',f(S.aL)+' m',c.okL?'good':'no',f(c.pct,0)+' % del deslinde'+(S.aP>0?' (sin el pareo)':'')],['Largo máximo',c.est||S.aN?'todo el deslinde':f(c.maxL)+' m','',c.est?'fuera del antejardín':S.aN?'con autorización notarial':'40 % de '+f(c.base)+' m'],['Alto en el deslinde',f(S.aHd)+' m',c.okH?'good':'no','máximo '+f(c.hLim)],['Alto permitido adentro',f(c.hiLim)+' m',c.okI?'good':'no',c.est?'cubierta de estacionamiento':'3,50 + '+f(S.aB)+' (45°)'],['Superficie adosada',f(S.aL*S.aB,1)+' m²','',f(S.aL)+' × '+f(S.aB)]]);}
+
+/* ---------- Ventanas ---------- */
+function calcD(){const fl=(+S.wF-1)*PP,d=S.wD,s=S.wS,onD=d<=.05,med=onD&&S.wM==='medianero',req=S.wH>7?4:3;
+ const cc=med?['no','Art. 874','En un muro medianero no se abre ventana sin consentimiento del vecino.']
+  :S.wT==='luz'?(s>=3-.004?['ok','Art. 875','Ventana de luz: borde a '+f(s)+' m del piso, con reja de hierro y malla de 3 cm o menos.']:['no','Art. 875','Una ventana de luz necesita el borde inferior a 3,00 m del piso o más; está a '+f(s)+' m.'])
+  :d>=3-.004?['ok','Art. 878','La ventana da vista a '+f(d)+' m del deslinde: cumple los 3,00 m.']:['no','Art. 878','Da vista al predio vecino a '+f(d)+' m; el mínimo son 3,00 m.'];
+ const ex=S.wA&&s>=1.8-.004;
+ const og=med?['mid','Art. 2.6.2','En muro medianero se aceptan vanos con autorización del vecino y si los considera el proyecto de estructuras.']
+  :d>=req-.004?['ok','Art. 2.6.3','Fachada con vanos a '+f(d)+' m; el mínimo es '+f(req)+' m.']
+  :ex?['ok','Art. 2.6.2','En adosamiento, un vano con el borde a 1,80 m o más del piso no exige distanciamiento.']
+  :['no','Art. 2.6.3','Fachada con vanos a '+f(d)+' m del deslinde; se piden '+f(req)+' m'+(S.wA?' (o subir el borde a 1,80 m)':'')+'.'];
+ return {fl,d,s,onD,med,req,cc,og}}
+function drawD(){const sv=$('svD'),W=sv.clientWidth,Ht=sv.clientHeight;if(!W||!Ht)return;
+ const c=calcD(),yT=Math.max(7.2,S.wH+1.2);
+ const m=mapper(W,Ht,-2.6,8.4,-.6,yT,6);M.D=m;const {R,L,Tx,dimH,dimV,X,Y}=kit(m);
+ let o=DEFS+`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ras)"/></marker></defs>`;
+ o+=L(-2.6,0,8.4,0,'style="stroke:var(--ink);stroke-width:2"');
+ o+=R(-2.5,0,-.3,2.6,'style="fill:var(--p1f);stroke:var(--p1)"')+Tx(-1.4,1.2,'Patio o','text-anchor="middle" style="fill:var(--mute)"')+Tx(-1.4,1.2,'casa vecina','text-anchor="middle" style="fill:var(--mute)"',0,15);
+ o+=L(0,0,0,yT,'style="stroke:var(--mute);stroke-dasharray:6 4"')+Tx(0,yT,'Deslinde','text-anchor="middle"',0,14);
+ o+=L(3,0,3,yT-.6,'style="stroke:var(--ras);stroke-width:1.4;stroke-dasharray:7 4"')+Tx(3,yT-.6,c.req===3?'3,00 CC y OGUC':'3,00 CC','text-anchor="middle" style="fill:var(--ras);font-weight:600"',0,-5);
+ if(c.req===4)o+=L(4,0,4,yT-1.2,'style="stroke:var(--ras);stroke-width:1.4;stroke-dasharray:2 3"')+Tx(4,yT-1.2,'4,00 OGUC','text-anchor="start" style="fill:var(--ras);font-weight:600"',4,-5);
+ const x0=c.d,x1=c.d+.2;
+ o+=R(x0,0,x0+5.5,S.wH,'style="fill:var(--p2f);stroke:var(--p2);stroke-width:2"');
+ for(let z=PP;z<S.wH-.6;z+=PP)o+=R(x0,z-.2,x0+5.5,z,'style="fill:var(--p2);opacity:.55"');
+ o+=R(x0,0,x1,S.wH,'style="fill:var(--p2)"');
+ const sb=c.fl+c.s,top=Math.min(c.fl+PP-.25,Math.max(sb+.5,c.fl+2.1));
+ const bad=c.cc[0]==='no'||c.og[0]==='no';
+ o+=R(x0-.04,sb,x1+.04,top,`style="fill:var(--bg);stroke:${bad?'var(--bad)':'var(--ok)'};stroke-width:2"`);
+ if(S.wT==='luz')for(let z=sb+.12;z<top;z+=.14)o+=L(x0,z,x1,z,'style="stroke:var(--ink);stroke-width:.8"');
+ else{const ye=Math.min(top-.1,c.fl+1.55);o+=`<line x1="${X(x0-.15)}" y1="${Y(ye)}" x2="${X(.1)}" y2="${Y(ye)}" style="stroke:var(--ras);stroke-width:1.6" marker-end="url(#ar)"/>`}
+ o+=Tx(x0+2.7,c.fl+1.2,c.fl>0?'2º piso':'1er piso','text-anchor="middle" style="fill:var(--p2);font-weight:600"');
+ if(c.d>.05)o+=dimH(0,c.d,c.fl+.35,f(c.d),c.cc[0]==='no'||c.og[0]==='no'?'var(--bad)':'var(--ok)');
+ if(c.s>.05)o+=dimV(x1+.35,c.fl,sb,'antepecho '+f(c.s),'var(--p2)',1);
+ if(c.med)o+=Tx(.05,S.wH,'medianero','style="fill:var(--warn);font-weight:600"',4,-6);
+ sv.innerHTML=o;}
+function readD(){const c=calcD(),rank={ok:0,mid:1,no:2},w=rank[c.cc[0]]>rank[c.og[0]]?c.cc[0]:c.og[0];
+ ST('stD',w,w==='ok'?'<b>Cumple</b> el Código Civil y la OGUC.':w==='mid'?'<b>Necesita autorización del vecino</b> antes de abrir esa ventana.':`<b>No cumple.</b> ${c.cc[0]==='no'&&c.og[0]==='no'?'Fallan el Código Civil y la OGUC.':c.cc[0]==='no'?'Falla el Código Civil.':'Falla la OGUC.'}${S.wT==='vista'&&c.d<3?' Para abrir vista hay que llevar la fachada a 3,00 m del deslinde.':''}${S.wT==='luz'&&c.s<3?' Con cielo de 2,40 m no cabe una ventana de luz a 3,00 m: hay que retirarse o no abrir vanos.':''}`);
+ const lab={ok:'Cumple',mid:'Autorización',no:'No cumple'};
+ $('vdD').innerHTML=[['Código Civil',c.cc],['OGUC',c.og]].map(([n,[k,a,t]])=>`<li><b class="${k==='ok'?'good':k==='mid'?'mid':'no'}">${lab[k]}<br><span style="color:var(--mute)">${n} ${a}</span></b><span>${t}</span></li>`).join('');
+ const sel=document.querySelector('#cD [data-k="wM"]');if(sel){sel.disabled=!c.onD;sel.closest('label').style.opacity=c.onD?1:.5}}
+
+/* ---------- Muro en el deslinde ---------- */
+const TIPOS={1:['d',60,120],2:['d',60,120],3:['c',60,120],4:['c',60,120],5:['b',90,150],6:['a',120,180]};
+function calcE(){const p=+S.mP,h1=p*PP+.8,[tp,fd,fc]=TIPOS[p],hm=Math.max(h1,S.mH2);return {p,h1,tp,fd,fc,hm,top:S.mC?hm+.5:Math.max(h1,S.mH2)}}
+function drawE(){const sv=$('svE'),W=sv.clientWidth,Ht=sv.clientHeight;if(!W||!Ht)return;
+ const c=calcE(),yT=Math.max(7,c.top+1.4);
+ const m=mapper(W,Ht,-6.2,6.2,-.6,yT,6);M.E=m;const {R,P,L,Tx,dimV}=kit(m);
+ let o=DEFS;
+ o+=L(-6.2,0,6.2,0,'style="stroke:var(--ink);stroke-width:2"');
+ o+=R(-5.6,0,-.12,S.mH2-.5,'style="fill:var(--p1f);stroke:var(--p1)"')+P([[-5.9,S.mH2-.5],[-.12,S.mH2-.5],[-.12,S.mH2],[-5.9,S.mH2-.5]],'style="fill:var(--p1)"');
+ o+=Tx(-2.9,1.2,'Casa vecina','text-anchor="middle" style="fill:var(--mute)"');
+ o+=R(.12,0,5.6,c.h1-.8,'style="fill:var(--p2f);stroke:var(--p2)"')+P([[.12,c.h1-.8],[5.9,c.h1-.8],[.12,c.h1]],'style="fill:var(--p2)"');
+ for(let z=PP;z<c.h1-1;z+=PP)o+=L(.12,z,5.6,z,'style="stroke:var(--p2);opacity:.5"');
+ o+=Tx(2.9,1.2,'Tu casa · '+c.p+(c.p>1?' pisos':' piso'),'text-anchor="middle" style="fill:var(--p2);font-weight:600"');
+ const wt=Math.max(c.h1,S.mH2);
+ o+=R(-.12,0,.12,wt,'style="fill:var(--ink)"');
+ if(S.mC){o+=R(-.12,wt,.12,c.top,'style="fill:var(--ras)"')+dimV(.45,wt,c.top,'0,50','var(--ras)',1)+Tx(-.3,c.top,'cortafuego F-'+c.fc,'text-anchor="end" style="fill:var(--ras);font-weight:600"',0,4);}
+ o+=Tx(-.3,wt/2+.6,'divisorio','text-anchor="end" style="font-weight:600"')+Tx(-.3,wt/2+.6,'F-'+c.fd+' hasta la cubierta','text-anchor="end"',0,15);
+ o+=dimV(6,0,c.h1,f(c.h1),'var(--p2)',-1);
+ sv.innerHTML=o;}
+function readE(){const c=calcE();
+ ST('stE','info',`<b>Muro divisorio F-${c.fd}</b> para una vivienda de ${c.p} ${c.p>1?'pisos':'piso'} (tipo ${c.tp}). ${S.mC?'Como cortafuego pide F-'+c.fc+' y subir 0,50 m sobre la cubierta más alta.':'Si se adosa, el muro de adosamiento también es F-60 y mide 2,00 m o más.'}`);
+ FG('fgE',[['Tipo de resistencia',c.tp,'','uso habitacional, '+c.p+(c.p>1?' pisos':' piso')],['Muro divisorio',`F-${c.fd}`,'','entre viviendas, hasta la cubierta'],['Si es cortafuego',`F-${c.fc}`,'','+0,50 m sobre la cubierta, +0,20 m sobre aleros'],['Estructura casas ≤ 2 pisos',c.p<=2?'F-15':'según tipo','',c.p<=2?'si son 140 m² o menos':'tabla del art. 4.3.3']]);}
+
+/* ---------- Coeficientes ---------- */
+function calcF(){const T=S.fr*S.fo,h=S.c1e+S.c1n,t=S.cte+S.c1n+S.c2n;return {T,h,t,co:T?h/T:0,ct:T?t/T:0,qh:S.cos*T-h,qt:S.cas*T-t,okC:h<=S.cos*T+.05,okT:t<=S.cas*T+.05,okH:S.cH<=S.hmax+.004}}
+function drawF(){const sv=$('svF'),W=sv.clientWidth,Ht=sv.clientHeight;if(!W||!Ht)return;
+ const c=calcF(),fr=S.fr,fo=S.fo,ant=S.ant,wB=Math.max(1,fr-2);
+ const m=mapper(W,Ht,-1.4,fr+1.4,-2.4,fo+.8,8);M.F=m;const {R,L,Tx,dimH}=kit(m);
+ const d1=S.c1e/wB,d2=S.c1n/wB,y0=ant,dm=S.cos*c.T/wB;
+ let o=DEFS;
+ o+=R(-1.4,-2.4,fr+1.4,0,'style="fill:var(--panel)"')+Tx(fr/2,-1.2,'Calle','text-anchor="middle" style="fill:var(--mute)"',0,4);
+ o+=R(0,0,fr,fo,'style="fill:none;stroke:var(--ink);stroke-width:1.5"');
+ o+=R(0,0,fr,ant,'style="fill:color-mix(in srgb,var(--ok) 14%,var(--bg))"');
+ o+=R(1,y0,fr-1,Math.min(fo,y0+dm),'style="fill:none;stroke:var(--ras);stroke-width:1.6;stroke-dasharray:7 4"');
+ o+=R(1,y0,fr-1,Math.min(fo,y0+d1),'style="fill:var(--p1f);stroke:var(--p1);stroke-width:1.5"');
+ if(d1*m.s>22)o+=Tx(fr/2,y0+d1/2,'existente '+f(S.c1e,0)+' m²','text-anchor="middle"',0,4);
+ if(d2>0){const ya=y0+d1,yb=y0+d1+d2;o+=R(1,Math.min(fo,ya),fr-1,Math.min(fo,yb),`style="fill:${c.okC?'var(--p2f)':'url(#HL)'};stroke:${c.okC?'var(--p2)':'var(--bad)'};stroke-width:2"`);
+  if(d2*m.s>22&&ya<fo)o+=Tx(fr/2,Math.min(fo,ya+d2/2),'ampliación '+f(S.c1n,0)+' m²','text-anchor="middle" style="fill:var(--p2);font-weight:600"',0,4);}
+ if(y0+dm<fo)o+=Tx(fr-1,y0+dm,'máx. 1er piso','text-anchor="end" style="fill:var(--ras);font-weight:600"',0,-6);
+ o+=dimH(0,fr,-.5,f(fr)+' × '+f(fo)+' = '+f(c.T,0)+' m²','var(--mute)');
+ sv.innerHTML=o;}
+function readF(){const c=calcF(),bad=[];if(!c.okC)bad.push('ocupación de suelo');if(!c.okT)bad.push('constructibilidad');if(!c.okH)bad.push('altura máxima');
+ ST('stF',bad.length?'no':'ok',bad.length?`<b>No cumple</b> ${bad.join(', ')}.`:`<b>Cumple.</b> Aún caben ${f(Math.max(0,c.qh),0)} m² en el 1er piso y ${f(Math.max(0,c.qt),0)} m² en total.`);
+ const bar=(t,u,mx,ok,note)=>{const w=mx>0?Math.min(100,u/mx*100):100;return `<div class="bar"><div class="bt"><span>${t}</span><b class="${ok?'good':'no'}">${note}</b></div><div class="tr"><i style="width:${w.toFixed(1)}%;background:${ok?'var(--p2)':'var(--bad)'}"></i></div></div>`};
+ $('brF').innerHTML=bar('Ocupación de suelo',c.co,S.cos,c.okC,f(c.co)+' de '+f(S.cos))+bar('Constructibilidad',c.ct,S.cas,c.okT,f(c.ct)+' de '+f(S.cas))+bar('Altura',S.cH,S.hmax,c.okH,f(S.cH)+' de '+f(S.hmax)+' m')+`<p class="note">${f(c.h,0)} m² en 1er piso y ${f(c.t,0)} m² construidos en total sobre ${f(c.T,0)} m² de terreno.</p>`;}
+
+/* ---------- Permiso ---------- */
+function readG(){const L=[],tM=S.tM;
+ if(S.tR)L.push(['mid','Regularización',`La ampliación ya construida se regulariza ante la Dirección de Obras (OGUC art. 5.1.4 N° 2), siempre que cumpla las normas de las láminas anteriores. Si no cumple, primero hay que ajustarla.`]);
+ else if(S.tT==='social')L.push(['ok','Declaración jurada',`Desde el 25 de abril de 2026, la ampliación de una vivienda social o progresiva se tramita con una declaración jurada ante la Dirección de Obras en vez de permiso (DS 10 de 2026, Circular DDU 542). Conviene confirmar en la DOM si el caso califica.`]);
+ else if(tM<=100)L.push(['ok','Permiso de obra menor',`${f(tM,0)} m² está dentro del límite de 100 m² para obra menor (OGUC art. 5.1.4 N° 1). Derechos municipales: 1,0 % del presupuesto según la tabla de costos del MINVU.`]);
+ else L.push(['mid','Permiso de edificación',`${f(tM,0)} m² pasa de los 100 m² de obra menor, así que va como permiso de edificación (OGUC art. 5.1.6). Derechos municipales: 1,5 % del presupuesto.`]);
+ L.push(['p','Antes de presentar','Certificado de Informaciones Previas vigente, planos de lo existente y lo nuevo con cuadro de superficies, especificaciones y presupuesto. Si se toca la estructura, informe favorable de un ingeniero calculista.']);
+ L.push(['p','Al terminar','Recepción definitiva en la Dirección de Obras, con los certificados de instalaciones si hay nuevas, para que los m² queden en el rol de avalúo.']);
+ const cc={ok:'var(--ok)',mid:'var(--warn)',p:'var(--p2)'};
+ $('stG').innerHTML=L.map(([k,h,p])=>`<div class="step" style="--c:${cc[k]}"><h3>${h}</h3><p>${p}</p></div>`).join('');}
+
+
+/* ---------- Ventanas altas ---------- */
+function calcX(){const fl=PP,s=S.xS,t=S.xT,d=S.xD,H=S.xH,req=H>7?4:3,env=Math.max(0,H-3.5);
+ let og;
+ if(t==='techo')og=s>1.8+.004?['ok','Art. 2.6.3','En el techo, con el borde a '+f(s)+' m del piso (más de 1,80 m), no pide distanciamiento.']:d>=req-.004?['ok','Art. 2.6.3','Ventana de techo bajo 1,80 m, pero está a '+f(d)+' m: cumple los '+f(req)+' m.']:['no','Art. 2.6.3','Ventana de techo con el borde a '+f(s)+' m: necesita pasar de 1,80 m o estar a '+f(req)+' m.'];
+ else if(t==='ados'){const ok45=d>=env-.004;
+  og=!ok45?['no','Art. 2.6.2','El 2º piso sale de la envolvente de 45°: con '+f(H)+' m de alto tiene que retirarse '+f(env)+' m del deslinde.']
+  :s>=1.8-.004?['ok','Art. 2.6.2','Sobre el muro de adosamiento y con el borde a 1,80 m o más del piso: no pide distanciamiento.']
+  :d>=req-.004?['ok','Art. 2.6.3','Borde bajo 1,80 m, pero a '+f(d)+' m cumple los '+f(req)+' m.']
+  :['no','Art. 2.6.2','Con el borde bajo 1,80 m del piso, la ventana tiene que cumplir los '+f(req)+' m de distanciamiento.'];}
+ else og=d>=req-.004?['ok','Art. 2.6.3','Fachada con ventanas a '+f(d)+' m del deslinde; el mínimo es '+f(req)+' m.']:['no','Art. 2.6.3','En un muro común el antepecho no cuenta: a '+f(d)+' m se piden '+f(req)+' m'+(s>1.8?', aunque el borde esté a '+f(s)+' m':'')+'.'];
+ const cc=d>=3-.004?['ok','Art. 878','A '+f(d)+' m del deslinde cumple los 3,00 m para ventanas con vista.']
+  :s>=3-.004&&S.xL?['ok','Art. 875','Ventana solo de luz: borde a '+f(s)+' m del piso, con reja de hierro y malla.']
+  :s>=1.8-.004?['mid','Arts. 875 y 878','A '+f(d)+' m, una ventana alta casi no deja ver el predio vecino, pero el Código Civil no fija 1,80 m: lo seguro es 3,00 m o una ventana solo de luz con el borde a 3,00 m, reja y malla.']
+  :['no','Arts. 875 y 878','A '+f(d)+' m el Código Civil pide 3,00 m, o una ventana solo de luz con el borde a 3,00 m del piso, reja y malla. No tiene la regla de 1,80 m.'];
+ const eye=1.6,back=.5;let see=null;
+ if(t!=='techo'&&s<eye){const m=(eye-s)/back,run=(fl+s)/m;see=run-d}
+ return {fl,s,t,d,H,req,env,og,cc,see,eye,back}}
+function drawX(){const sv=$('svX'),W=sv.clientWidth,Ht=sv.clientHeight;if(!W||!Ht)return;
+ const c=calcX(),yT=Math.max(8,c.H+1.2),w=5;
+ const m=mapper(W,Ht,-3.4,9.2,-.6,yT,6);M.X=m;const {R,P,L,Tx,dimH,dimV,X,Y,pts}=kit(m);
+ let o=DEFS;
+ o+=L(-3.4,0,9.2,0,'style="stroke:var(--ink);stroke-width:2"');
+ o+=R(-3.3,0,-.3,2.6,'style="fill:var(--p1f);stroke:var(--p1)"')+Tx(-1.8,1.2,'Patio o','text-anchor="middle" style="fill:var(--mute)"')+Tx(-1.8,1.2,'casa vecina','text-anchor="middle" style="fill:var(--mute)"',0,15);
+ o+=L(0,0,0,yT,'style="stroke:var(--mute);stroke-dasharray:6 4"')+Tx(0,yT,'Deslinde','text-anchor="middle"',0,14);
+ o+=L(3,0,3,yT-.6,'style="stroke:var(--ras);stroke-width:1.4;stroke-dasharray:7 4"')+Tx(3,yT-.6,'3,00','text-anchor="middle" style="fill:var(--ras);font-weight:600"',0,-5);
+ if(c.req===4)o+=L(4,0,4,yT-1.2,'style="stroke:var(--ras);stroke-width:1.4;stroke-dasharray:2 3"')+Tx(4,yT-1.2,'4,00','text-anchor="start" style="fill:var(--ras);font-weight:600"',4,-5);
+ const x0=c.d,fl=c.fl,bad=c.og[0]==='no'||c.cc[0]==='no',wc=bad?'var(--bad)':'var(--ok)';
+ if(c.t==='ados'){o+=R(0,0,x0+w,fl,'style="fill:var(--p1f);stroke:var(--p1);stroke-width:1.5"')+R(-.2,0,0,2,'style="fill:var(--ink)"')+Tx(-.3,2,'muro de','text-anchor="end" style="font-weight:600"',0,-18)+Tx(-.3,2,'adosamiento','text-anchor="end" style="font-weight:600"',0,-4);
+  o+=`<polyline points="${pts([[0,0],[0,3.5],[yT-3.5,yT]])}" style="fill:none;stroke:var(--esc);stroke-width:2"/>`+Tx(Math.min(4.2,yT-4.6),Math.min(yT-.4,7.7),'envolvente 45°','style="fill:var(--esc);font-weight:600"',6,0);}
+ else o+=R(x0,0,x0+w,fl,'style="fill:var(--p1f);stroke:var(--p1);stroke-width:1.5"');
+ o+=Tx(x0+w/2,fl/2,'1er piso','text-anchor="middle" style="fill:var(--mute)"',0,4);
+ let wy0=fl+c.s,wy1=Math.min(fl+PP-.15,wy0+.7);
+ if(c.t==='techo'){const k=fl+.8,poly=[[x0,fl],[x0,k],[x0+(c.H-k),c.H],[x0+w,c.H],[x0+w,fl]];
+  o+=P(poly,'style="fill:var(--p2f);stroke:var(--p2);stroke-width:2.5"');
+  const a0=fl+Math.max(.8,c.s),a1=Math.min(c.H-.1,a0+.9);
+  o+=L(x0+(a0-k),a0,x0+(a1-k),a1,`style="stroke:${wc};stroke-width:6"`);
+  o+=dimV(x0+(a0-k)-.25,fl,a0,'borde '+f(c.s),'var(--p2)',-1);}
+ else{o+=R(x0,fl,x0+w,c.H,'style="fill:var(--p2f);stroke:var(--p2);stroke-width:2.5"');
+  o+=R(x0-.05,wy0,x0+.2,Math.max(wy0+.2,wy1),`style="fill:var(--bg);stroke:${wc};stroke-width:2"`);
+  if(S.xL&&c.s>=3)for(let z=wy0+.12;z<wy1;z+=.14)o+=L(x0,z,x0+.2,z,'style="stroke:var(--ink);stroke-width:.8"');
+  o+=dimV(x0+.5,fl,wy0,'antepecho '+f(c.s),'var(--p2)',1);
+  const ex=x0+c.back,ey=fl+c.eye;o+=`<circle cx="${X(ex)}" cy="${Y(ey)}" r="5" style="fill:var(--ras)"/>`;
+  if(c.see!==null){const m2=(c.eye-c.s)/c.back,gx=x0-(fl+c.s)/m2;o+=L(ex,ey,Math.max(-3.3,gx),fl+c.s-(x0-Math.max(-3.3,gx))*m2,'style="stroke:var(--ras);stroke-width:1.6;stroke-dasharray:5 3"');}
+  else o+=L(ex,ey,Math.max(-3.2,x0-4),ey+(c.s-c.eye)/c.back*(ex-Math.max(-3.2,x0-4))+.0,'style="stroke:var(--ras);stroke-width:1.6;stroke-dasharray:5 3"');}
+ o+=Tx(x0+w/2+.3,fl+1.3,'2º piso','text-anchor="middle" style="fill:var(--p2);font-weight:600"');
+ if(c.d>.05)o+=dimH(0,c.d,.45,f(c.d),c.og[0]==='no'||c.cc[0]==='no'?'var(--bad)':'var(--ok)');
+ o+=dimV(x0+w+.3,0,c.H,f(c.H),'var(--p2)',1);
+ sv.innerHTML=o;}
+function readX(){const c=calcX(),rank={ok:0,mid:1,no:2},w=rank[c.cc[0]]>rank[c.og[0]]?c.cc[0]:c.og[0];
+ ST('stX',w,w==='ok'?'<b>Cumple</b> la OGUC y el Código Civil.':w==='mid'?'<b>Cumple la OGUC.</b> Frente al Código Civil queda en duda: el vecino podría reclamar.':`<b>No cumple.</b> ${c.og[0]==='no'&&c.cc[0]==='no'?'Fallan la OGUC y el Código Civil.':c.og[0]==='no'?'Falla la OGUC.':'Cumple la OGUC, pero falla el Código Civil.'}`);
+ const lab={ok:'Cumple',no:'No cumple',mid:'En duda'};
+ $('vdX').innerHTML=[['OGUC',c.og],['Código Civil',c.cc]].map(([n,[k,a,t]])=>`<li><b class="${k==='ok'?'good':k==='mid'?'mid':'no'}">${lab[k]}<br><span style="color:var(--mute)">${n} ${a}</span></b><span>${t}</span></li>`).join('');
+ const vista=c.t==='techo'?'mira al cielo':c.see===null?'solo se ve cielo':c.see<=0?'se ve todo el patio vecino':'se ve desde '+f(c.see)+' m del deslinde';
+ FG('fgX',[['Distancia al deslinde',c.t==='ados'?f(c.d)+' m':f(c.d)+' m',c.og[0]==='no'||c.cc[0]==='no'?'no':'good',''],['Mínimo con ventanas',f(c.req)+' m','',c.H>7?'edificio sobre 7 m':'edificio hasta 7 m'],['Borde de la ventana',f(c.s)+' m',c.s>1.8?'good':'',c.s>1.8?'sobre 1,80 m':'bajo 1,80 m'],['Desde adentro',vista,'','ojos a 1,60 m del piso']]);
+ const dd=document.querySelector('#cX [data-k="xD"]');}
+
+/* ---------- Zonas ---------- */
+function drawZ(){const g=['La Serena','Coquimbo'];
+ $('zg').innerHTML=g.map(n=>`<div><h3>${n}</h3><div class="zw"><table class="ztab"><thead><tr><th>Zona</th><th>Antejardín</th><th>Ocupación</th><th>Constr.</th><th>Altura</th><th></th></tr></thead><tbody>${ZONAS.filter(z=>z[1]===n).map(z=>`<tr class="${S.zona===z[0]?'on':''}"><td>${z[2]}${z[7]?`<br><span class="note">${z[7]}</span>`:''}</td><td>${f(z[3],0)} m</td><td>${f(z[4])}</td><td>${f(z[5],2)}</td><td>${f(z[6],0)} m</td><td><button data-z="${z[0]}" aria-label="Usar ${z[2]}">${S.zona===z[0]?'En uso':'Usar'}</button></td></tr>`).join('')}</tbody></table></div></div>`).join('');}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=ZONAS.find(z=>z[0]===b.dataset.z);if(!z)return;S.zona=z[0];[S.ant,S.cos,S.cas,S.hmax]=z.slice(3,7);render();});
+
+/* ---------- App: menú, tarjetas y rutas ---------- */
+const IC={
+ terreno:'<rect x="6" y="7" width="28" height="23"/><path d="M6 35h28M6 33v4M34 33v4M14 30V19h12v11"/>',
+ zonas:'<path d="M5 9l10-4 10 4 10-4v26l-10 4-10-4-10 4zM15 5v26M25 9v26"/>',
+ antejardin:'<path d="M4 35h32"/><path d="M4 27h32" stroke-dasharray="3 3"/><rect x="10" y="7" width="20" height="20"/><path d="M8 35v-4M32 35v-4"/>',
+ distanciamiento:'<path d="M4 35h32M9 35V5"/><path d="M9 35L21 5"/><rect x="22" y="15" width="12" height="20"/>',
+ adosamiento:'<path d="M4 35h32M8 35V5"/><rect x="8" y="21" width="13" height="14"/><path d="M21 21l9-9"/>',
+ ventanas:'<path d="M4 35h32M8 35V5"/><rect x="18" y="6" width="16" height="29"/><rect x="15" y="14" width="5" height="9"/><path d="M15 18H10"/>',
+ 'ventanas-altas':'<path d="M4 35h32M8 35V5"/><rect x="18" y="6" width="16" height="29"/><rect x="15" y="8" width="5" height="5"/><path d="M18 22h8M26 22l-3-2M26 22l-3 2"/>',
+ muro:'<path d="M4 35h32"/><rect x="18" y="5" width="4" height="30"/><path d="M6 35V17h10M24 35V12h10v23"/>',
+ coeficientes:'<rect x="5" y="5" width="30" height="30"/><rect x="10" y="15" width="15" height="15"/><path d="M5 11h30"/>',
+ permiso:'<path d="M10 4h14l6 6v26H10zM24 4v6h6M14 19h12M14 25h12M14 31h7"/>',
+ fuentes:'<path d="M8 6h20a4 4 0 014 4v24H12a4 4 0 01-4-4zM12 30h20M8 30V10"/>'};
+const ITEMS=[
+ ['terreno','Tu terreno','Zona, antejardín, coeficientes y medidas del sitio',''],
+ ['zonas','Zonas del Plan Regulador','Valores de cada zona en La Serena y Coquimbo',''],
+ ['antejardin','Antejardín','La franja hacia la calle donde no se construye','stA'],
+ ['distanciamiento','Distanciamiento y rasante','Cuánto separarse del vecino según la altura','stB'],
+ ['adosamiento','Adosamiento','Construir pegado al deslinde: largo y alto','stC'],
+ ['ventanas','Ventanas hacia el vecino','Lo que piden la OGUC y el Código Civil','stD'],
+ ['ventanas-altas','Ventanas altas en 2º piso','Antepecho sobre 1,80 m: cuándo pueden ir a menos de 3 m','stX'],
+ ['muro','Muro en el deslinde','Resistencia al fuego del muro divisorio','stE'],
+ ['coeficientes','Coeficientes','Cuánto se puede cubrir y construir','stF'],
+ ['permiso','Qué permiso pide','Obra menor, permiso o regularización',''],
+ ['fuentes','Fuentes y alcance','Artículos, circulares y enlaces','']];
+const icon=id=>`<svg viewBox="0 0 40 40" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round">${IC[id]}</svg>`;
+const PL={ok:'Cumple',no:'Revisar',mid:'En duda',info:'Ver detalle'};
+$('cards').innerHTML=ITEMS.map(([id,t,sub])=>`<a class="card" href="#${id}"><span class="ic">${icon(id)}</span><b>${t}</b><span class="s">${sub}</span><em class="pill" data-p="${id}"></em></a>`).join('');
+$('snav').innerHTML=`<a href="#inicio" data-n="inicio">${icon('terreno').replace(IC.terreno,'<path d="M6 18l14-11 14 11M10 15v20h20V15"/>')}Inicio</a>`+ITEMS.map(([id,t])=>`<a href="#${id}" data-n="${id}">${icon(id)}<span>${t}</span><i class="dot" data-d="${id}"></i></a>`).join('');
+ITEMS.forEach(([id,t],i)=>{const v=$(id);if(!v)return;const inn=v.querySelector('.in');
+ inn.insertAdjacentHTML('afterbegin',`<div class="vbar"><a class="back" href="#inicio">‹ Todos los temas</a></div>`);
+ const pv=ITEMS[i-1],nx=ITEMS[i+1];
+ inn.insertAdjacentHTML('beforeend',`<div class="pager">${pv?`<a href="#${pv[0]}"><small>‹ Anterior</small>${pv[1]}</a>`:''}${nx?`<a href="#${nx[0]}"><small>Siguiente ›</small>${nx[1]}</a>`:''}</div>`);});
+function ui(){ITEMS.forEach(([id,,,st])=>{const k=st&&VERD[st];const p=document.querySelector(`[data-p="${id}"]`),d=document.querySelector(`[data-d="${id}"]`);
+  if(p){p.textContent=k?PL[k]:'';p.style.setProperty('--c',k?COL[k]:'var(--mute)')}if(d)d.style.setProperty('--c',k&&k!=='info'?COL[k]:'transparent');});
+ const z=ZONAS.find(z=>z[0]===S.zona);$('chip').querySelector('span').textContent=(z&&z[0]!=='otra'?z[2].split(' ')[0]+' '+z[1]:'Zona a mano')+' · antejardín '+f(S.ant,1)+' m · rasante '+f(S.ang,0)+'°';
+ const tp=document.querySelector('[data-p="terreno"]');if(tp){tp.textContent=z?z[2].split(' ')[0]+(z[0]!=='otra'?' · '+z[1]:''):'';tp.style.setProperty('--c','var(--p2)')}}
+const VIEWS=[...document.querySelectorAll('.view')];
+function route(){let h=decodeURIComponent(location.hash.slice(1));if(!VIEWS.some(v=>v.id===h))h='inicio';
+ VIEWS.forEach(v=>v.hidden=v.id!==h);
+ document.querySelectorAll('#snav a').forEach(a=>a.dataset.n===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ window.scrollTo(0,0);render();}
+addEventListener('hashchange',route);
+
+/* ---------- controles ---------- */
+const CT={
+ cA:[['a1','Frente de la ampliación a la línea oficial (m)','r',0,8,.05]],
+ cB:[['d2','Distancia al deslinde (m)','r',0,6,.05],['h2','Altura de la ampliación (m)','r',2,12,.05],['v2','La fachada hacia el deslinde tiene ventanas','c']],
+ cC:[['aT','Qué se adosa','s',[['cerrado','Recinto cerrado'],['estac','Estacionamiento abierto y cubierto']]],['aL','Largo adosado (m)','r',0,40,.05],['aS','Empieza a (m de la línea oficial)','r',0,40,.05],['aB','Profundidad desde el deslinde (m)','r',1,3,.05],['aHd','Alto en el deslinde (m)','r',1.5,4.5,.05],['aHi','Alto en el lado interior (m)','r',1.5,7,.05],['aP','Deslinde ya ocupado por el pareo (m)','n',0,40,.1],['aN','El vecino autoriza más largo ante notario','c']],
+ cD:[['wD','Distancia del muro al deslinde (m)','r',0,6,.05],['wS','Antepecho: borde inferior sobre el piso (m)','r',0,3.5,.05],['wF','Piso','s',[['1','1er piso'],['2','2º piso']]],['wT','Tipo de ventana','s',[['vista','Ventana común (da vista)'],['luz','Ventana de luz fija, con reja y malla']]],['wM','El muro en el deslinde es','s',[['propio','Muro propio, no medianero'],['medianero','Muro medianero (compartido)']]],['wH','Altura del edificio (m)','r',2.5,10,.05],['wA','La ventana está en un volumen adosado','c']],
+ cE:[['mP','Pisos de la vivienda','s',[1,2,3,4,5,6].map(n=>[String(n),n+(n>1?' pisos':' piso')])],['mH2','Altura de la casa vecina (m)','r',2.4,14,.05],['mC','Mostrar como muro cortafuego','c']],
+ cF:[['c1e','Huella existente, 1er piso (m²)','n',0,5000,1],['cte','Construido existente total (m²)','n',0,20000,1],['c1n','Ampliación en 1er piso (m²)','n',0,5000,1],['c2n','Ampliación en pisos altos (m²)','n',0,20000,1],['cH','Altura total proyectada (m)','n',0,80,.1]],
+ cX:[['xT','Dónde va la ventana','s',[['fachada','Muro vertical común'],['techo','En el techo o un plano inclinado'],['ados','Sobre un muro de adosamiento']]],['xS','Borde inferior sobre el piso (m)','r',0,3.2,.05],['xD','Distancia del 2º piso al deslinde (m)','r',0,6,.05],['xH','Altura del edificio (m)','r',5.7,10,.05],['xL','Ventana solo de luz, con reja de hierro y malla de 3 cm','c']],
+ cG:[['tM','Superficie de la ampliación (m²)','n',0,5000,1],['tT','Tipo de vivienda','s',[['normal','Vivienda corriente'],['social','Vivienda social o progresiva']]],['tR','La ampliación ya está construida sin permiso','c']]};
+const GL=[['ant','Antejardín (m)','n',0,12,.5],['cos','Ocupación de suelo','n',0,1,.05],['cas','Constructibilidad','n',0,20,.1],['hmax','Altura máxima (m)','n',2,80,.5],['ang','Rasante (°)','n',30,85,1],['fr','Frente del terreno (m)','n',5,40,.5],['fo','Fondo del terreno (m)','n',8,80,.5]];
+const inp=([k,t,ty,a,b,st])=>ty==='c'?`<label class="ck"><input type="checkbox" data-k="${k}">${t}</label>`
+ :ty==='s'?`<label>${t}<select data-k="${k}">${a.map(([v,x])=>`<option value="${v}">${x}</option>`).join('')}</select></label>`
+ :ty==='r'?`<label>${t}<span class="rr"><input type="range" data-k="${k}" min="${a}" max="${b}" step="${st}" aria-label="${t}"><input type="number" data-k="${k}" min="${a}" max="${b}" step="${st}" inputmode="decimal" aria-label="${t}"></span></label>`
+ :`<label>${t}<input type="number" data-k="${k}" min="${a}" max="${b}" step="${st}" inputmode="decimal"></label>`;
+for(const id in CT)$(id).innerHTML=CT[id].map(inp).join('');
+const groups=[...new Set(ZONAS.map(z=>z[1]))];
+$('gl').innerHTML=`<label class="z">Comuna y zona del Plan Regulador<select data-k="zona">${groups.map(g=>`<optgroup label="${g}">${ZONAS.filter(z=>z[1]===g).map(z=>`<option value="${z[0]}">${z[2]}</option>`).join('')}</optgroup>`).join('')}</select></label>`+GL.map(inp).join('');
+const DYN={aL:()=>S.fo-S.aS,aS:()=>S.fo-.5,a1:()=>S.ant+2.5};
+function sync(){document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;if(e===document.activeElement&&e.type==='number')return;
+ if(DYN[k]&&e.type==='range')e.max=DYN[k]();
+ if(e.type==='checkbox')e.checked=!!S[k];else if(e.type==='number')e.value=Math.round(S[k]*100)/100;else e.value=S[k];})}
+document.addEventListener('input',e=>{const el=e.target.closest('[data-k]');if(!el)return;const k=el.dataset.k;
+ if(k==='zona'){S.zona=el.value;const z=ZONAS.find(z=>z[0]===el.value);if(z&&z[0]!=='otra')[S.ant,S.cos,S.cas,S.hmax]=z.slice(3);}
+ else if(el.type==='checkbox')S[k]=el.checked;
+ else if(el.tagName==='SELECT')S[k]=el.value;
+ else{const v=num(el.value);if(!Number.isFinite(v))return;S[k]=v;if(GL.some(g=>g[0]===k)&&k!=='fr'&&k!=='fo'&&k!=='ang'){S.zona='otra'}}
+ render();});
+document.addEventListener('change',e=>{if(e.target.matches('input[type=number][data-k]'))sync()});
+
+function drag(el,k,mv){let o=null;
+ el.addEventListener('pointerdown',e=>{o={x:e.clientX,y:e.clientY,s:{...S}};el.setPointerCapture(e.pointerId);el.style.cursor='grabbing'});
+ el.addEventListener('pointermove',e=>{if(!o||!M[k])return;mv((e.clientX-o.x)/M[k].s,-(e.clientY-o.y)/M[k].s,o.s);render()});
+ const end=()=>{o=null;el.style.cursor=''};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
+const r2=v=>Math.round(v*20)/20;
+drag($('svA'),'A',(dx,dy,s)=>{S.a1=r2(s.a1+dy)});
+drag($('svB'),'B',(dx,dy,s)=>{S.d2=r2(s.d2+dx);S.h2=r2(s.h2+dy)});
+drag($('svC'),'C',(dx,dy,s)=>{S.aL=r2(s.aL+dx)});
+drag($('svC2'),'C2',(dx,dy,s)=>{S.aHi=r2(s.aHi+dy)});
+drag($('svD'),'D',(dx,dy,s)=>{S.wD=r2(s.wD+dx);S.wS=r2(s.wS+dy)});
+drag($('svE'),'E',(dx,dy,s)=>{S.mH2=r2(s.mH2+dy)});
+drag($('svX'),'X',(dx,dy,s)=>{S.xD=r2(s.xD+dx);S.xS=r2(s.xS+dy)});
+
+let raf=0;
+function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{fix();
+ for(const fn of [drawA,readA,drawB,readB,drawC,drawC2,readC,drawD,readD,drawE,readE,drawF,readF,readG,drawX,readX,drawZ,ui]){try{fn()}catch(err){console.error(err)}}
+ sync();save();})}
+$('rst').onclick=()=>{S={...DEF};render()};
+const ro=new ResizeObserver(()=>render());['fA','fB','fC','fC2','fD','fE','fF','fX'].forEach(id=>ro.observe($(id)));
+route();
+}
+</script>
+</body>
+</html>
