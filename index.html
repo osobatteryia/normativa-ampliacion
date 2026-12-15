@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Normativa para ampliar una vivienda</title>
-<meta name="claude:search" content="Aplicación informativa de construcción con un menú de temas sobre las normas chilenas para ampliar una casa: antejardín, distanciamiento y rasante, adosamiento, ventanas hacia el vecino, ventanas altas, muro en el deslinde, coeficientes, zonas del plan regulador y tipo de permiso. Cada tema abre una lámina con cotas que se arrastran y una línea que dice si cumple, con el artículo citado. Se ve como una app de consulta técnica con tarjetas.">
+<meta name="claude:search" content="Aplicación informativa de construcción con un menú de temas sobre las normas chilenas para ampliar una casa: antejardín, distanciamiento y rasante, adosamiento, ventanas hacia el vecino, ventanas altas, muro en el deslinde, coeficientes, zonas del plan regulador, tipo de permiso y la escalera al segundo piso (tipos, espacio que ocupan, huella, contrahuella, hueco en la losa y precios de referencia). Cada tema abre una lámina con cotas que se arrastran y una línea que dice si cumple, con el artículo citado. Se ve como una app de consulta técnica con tarjetas.">
 <link rel="icon" type="image/svg+xml" href="icono.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -88,6 +88,12 @@ ul.t{margin:0;padding-left:1.1em;display:grid;gap:7px}
 ul.t li::marker{color:var(--mute)}
 .cite{font:600 14px 'Archivo Narrow',sans-serif;color:var(--ras);margin:0}
 .note{font-size:13px;color:var(--mute);margin:0}
+.price{border:1px solid var(--rule);border-left:6px solid var(--esc);border-radius:6px;padding:10px 14px;display:grid;gap:4px}
+.price>span{font:600 13px 'Archivo Narrow',sans-serif;color:var(--mute)}
+.price b{font:800 22px/1.2 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.price small{font:500 13px 'Archivo Narrow',sans-serif;color:var(--mute)}
+button.lk{font:inherit;color:var(--p2);background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
 .legend i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:-1px;border-radius:2px}
 table.d{border-collapse:collapse;width:100%;font-size:15px}
@@ -370,6 +376,38 @@ a{color:var(--p2)}
  <p class="cite">OGUC arts. 5.1.2, 5.1.4 y 5.1.6 · DS 10 (V. y U.) de 2026 y Circular DDU 542 · LGUC art. 130 (derechos)</p></div>
 </div></div></section>
 
+<section class="view band" id="escalera" hidden><div class="in">
+<h2>Escalera al segundo piso</h2>
+<p class="lead">Elige el tipo de escalera y la altura de piso a piso. La lámina calcula los peldaños, cuánto espacio ocupa en planta, el hueco que hay que dejar en la losa y un precio de referencia.</p>
+<div class="answer" style="margin-bottom:14px"><h3>¿Qué exige la norma para la escalera de una casa?</h3>
+<p>La OGUC <b>no fija medidas para la escalera interior de una vivienda unifamiliar</b>. Sus reglas de escaleras son para las áreas comunes de edificios y para los edificios de uso público (art. 4.2.1). Por eso esta lámina usa como referencia lo que la OGUC pide a esas escaleras, que también es la buena práctica en una casa:</p>
+<ul class="t">
+ <li><b>Huella</b> de 28 cm o más y <b>contrahuella</b> entre 13 y 18 cm (art. 4.2.11).</li>
+ <li><b>Altura libre</b> de 2,10 m sobre los peldaños, medida desde la nariz de cada peldaño (art. 4.2.6).</li>
+ <li><b>Pasamanos</b> entre 0,85 y 1,05 m de alto en el tramo inclinado (art. 4.2.11), y <b>baranda</b> de 0,95 m en el borde del segundo piso, sin aberturas por donde pase una esfera de 12,5 cm (art. 4.2.7).</li>
+ <li>En las viviendas con subsidio DS 49 se aceptan hasta 2 abanicos de 3 peldaños, con 20 cm o más en el centro de cada peldaño.</li>
+ <li>Para que sea cómoda, dos contrahuellas más una huella deben sumar entre 61 y 64 cm. Es una regla de buena práctica, no una norma.</li>
+</ul></div>
+<div class="g">
+ <div class="figcol">
+  <div class="cap"><span>Planta · sube hacia arriba</span><span>arrastra ↔ el ancho</span></div><div class="fig sm" id="fS"><svg id="svS" role="img" aria-label="Planta de la escalera con su espacio y el hueco en la losa"></svg></div>
+  <div class="cap"><span>Corte por la línea de huella</span><span>arrastra ↕ la altura</span></div><div class="fig sm v" id="fS2"><svg id="svS2" role="img" aria-label="Corte de la escalera con la losa del segundo piso y la altura libre"></svg></div>
+  <div class="legend"><span><i style="background:var(--p2f);border:1px solid var(--p2)"></i>peldaños</span><span><i style="background:color-mix(in srgb,var(--p2) 30%,var(--bg));border:1px solid var(--p2)"></i>descanso</span><span><i style="border:2px dashed var(--ras)"></i>hueco en la losa</span><span><i style="border:2px dashed var(--mute)"></i>espacio libre al pie</span><span><i style="background:var(--p1f);border:1px solid var(--p1)"></i>losa</span></div>
+  <table class="d" id="tbS"></table>
+ </div>
+ <div class="side"><div class="status" id="stS"></div><div class="ctl" id="cS"></div><p class="note" id="dsS"></p><dl class="figs" id="fgS"></dl><div class="price" id="prS"></div>
+ <ul class="t">
+  <li><b>Hueco en la losa:</b> es casi tan largo como la escalera. La losa del segundo piso termina donde a quien sube ya no le quedan 2,10 m libres sobre la cabeza. El borde del hueco lleva vigas que define el calculista.</li>
+  <li><b>Espacio libre:</b> deja 0,90 m libres al pie y en la llegada, sin puertas que abran sobre el primer o el último peldaño.</li>
+  <li><b>Bajo la escalera</b> cabe una bodega, un closet o un mueble. Donde la altura baja de 2,00 m sirve solo para guardar.</li>
+  <li><b>Con niños:</b> barrotes verticales, sin barras horizontales que sirvan para trepar y sin aberturas de más de 12,5 cm. Conviene la contrahuella cerrada y una reja al pie y en la llegada.</li>
+  <li><b>Materiales:</b> la de hormigón armado se hace junto con la losa, no suena y es la más durable. La metálica con peldaños de madera es liviana y se fabrica a medida. La de madera es la más económica, pero con el tiempo puede crujir.</li>
+  <li><b>Ubicación:</b> cerca de la entrada y sin cruzar el living ni la cocina. Arriba tiene que llegar a un pasillo o hall, no dentro de un dormitorio.</li>
+  <li><b>Luz:</b> un interruptor al pie y otro en la llegada, y luz que alumbre los peldaños.</li>
+ </ul>
+ <p class="cite">OGUC arts. 4.2.1, 4.2.6, 4.2.7 y 4.2.11 (como referencia; no obligan a la vivienda unifamiliar) · Cuadro Normativo DS 49, punto 1.8 · Tabla de precios referenciales DS 27, Región de Coquimbo 2026</p></div>
+</div></div></section>
+
 <section class="view band" id="fuentes" hidden><div class="in" style="display:grid;gap:10px">
 <h2>Fuentes y alcance</h2>
 <p class="note">Cifras referenciales, revisadas en diciembre de 2026. Para cada terreno mandan el CIP y el Plan Regulador vigente, y el proyecto lo firma y lo valida un profesional ante la Dirección de Obras. P&amp;M Constructora.</p>
@@ -386,6 +424,12 @@ a{color:var(--p2)}
 <li><a href="https://modulor.cl/planes-reguladores/la-serena/capitulo-3-zonificacion-y-normas-urbanisticas/">Plan Regulador de La Serena, zonificación</a></li>
 <li><a href="https://modulor.cl/planes-reguladores/coquimbo/capitulo-3-zonificacion-y-normas-especificas/">Plan Regulador de Coquimbo, zonificación</a></li>
 <li><a href="https://portalipt.minvu.cl/">Portal de Instrumentos de Planificación Territorial (MINVU)</a></li>
+<li><a href="https://modulor.cl/oguc/titulo-4/capitulo-2/de-las-condiciones-generales-de-seguridad/">OGUC cap. 4.2: escaleras, barandas y altura libre</a></li>
+<li><a href="https://www.minvu.gob.cl/wp-content/uploads/2019/05/Res_7712-16062017-Cuadro-Normativo.pdf">Cuadro Normativo DS 49 (Res. 7712): escaleras con abanico</a></li>
+<li><a href="https://www.minvu.gob.cl/wp-content/uploads/2026/07/TABLA-DE-PRECIOS-REFERENCIALES-DS27-REGION-DE-COQUIMBO-2026.pdf">Tabla de precios referenciales DS 27, Región de Coquimbo 2026 (MINVU)</a></li>
+<li><a href="https://chile.generadordeprecios.info/rehabilitacion/Senaletica_y_equipamiento/Escaleras_prefabricadas/De_caracol/Escalera_metalica_de_caracol.html">Generador de precios CYPE Chile: escalera metálica de caracol</a></li>
+<li><a href="https://www.habitissimo.cl/presupuesto/escalera-metalica">Habitissimo Chile: precios de escaleras metálicas</a></li>
+<li><a href="https://www.sii.cl/valores_y_fechas/uf/uf2026.htm">Valor de la UF 2026 (SII)</a></li>
 </ul>
 </div></section>
 <section class="view band" id="acerca" hidden><div class="in">
@@ -431,7 +475,8 @@ const DEF={zona:'ls1a',ant:3,cos:.8,cas:2,hmax:13,ang:70,fr:10,fo:25,
  mP:'2',mH2:3.0,mC:false,
  c1e:70,cte:110,c1n:18,c2n:30,cH:6.2,
  tM:48,tT:'normal',tR:false,
- xT:'fachada',xS:1.9,xD:1.8,xH:5.6,xL:false};
+ xT:'fachada',xS:1.9,xD:1.8,xH:5.6,xL:false,
+ sT:'R',sH:2.6,sC:17.5,sh:.28,sW:.9,sE:.2,sM:'madera'};
 const KEY='pm-normativa-ampliacion';
 let S={...DEF};
 try{const g=JSON.parse(localStorage.getItem(KEY)||'null');if(g&&typeof g==='object')for(const k in DEF)if(k in g&&typeof g[k]===typeof DEF[k])S[k]=g[k]}catch(e){}
@@ -445,6 +490,7 @@ function fix(){const s=S;
  s.wD=cl(s.wD,0,6);s.wS=cl(s.wS,0,3.5);s.wH=cl(s.wH,(+s.wF-1)*PP+2.5,10);
  s.mH2=cl(s.mH2,2.4,14);
  s.xS=cl(s.xS,s.xT==='techo'?.8:0,3.2);s.xD=cl(s.xD,0,6);s.xH=cl(s.xH,PP+3,10);
+ s.sH=cl(s.sH,2.4,3);s.sW=cl(s.sW,.6,1.2);s.sh=cl(s.sh,.24,.32);s.sC=cl(s.sC,15,19);s.sE=cl(s.sE,.12,.3);if(!'RLUCKA'.includes(s.sT)||s.sT.length!==1)s.sT='R';if(!['madera','metal','hormigon'].includes(s.sM))s.sM='madera';
  ['c1e','cte','c1n','c2n','cH','tM'].forEach(k=>s[k]=Math.max(0,+s[k]||0));s.cte=Math.max(s.cte,s.c1e);}
 
 function mapper(W,H,x0,x1,y0,y1,pd){const s=Math.min((W-pd*2)/(x1-x0),(H-pd*2)/(y1-y0));const ox=(W-s*(x1-x0))/2,oy=(H-s*(y1-y0))/2;return {s,X:x=>ox+(x-x0)*s,Y:y=>oy+(y1-y)*s}}
@@ -742,6 +788,141 @@ function readX(){const c=calcX(),rank={ok:0,mid:1,no:2},w=rank[c.cc[0]]>rank[c.o
  FG('fgX',[['Distancia al deslinde',c.t==='ados'?f(c.d)+' m':f(c.d)+' m',c.og[0]==='no'||c.cc[0]==='no'?'no':'good',''],['Mínimo con ventanas',f(c.req)+' m','',c.H>7?'edificio sobre 7 m':'edificio hasta 7 m'],['Borde de la ventana',f(c.s)+' m',c.s>1.8?'good':'',c.s>1.8?'sobre 1,80 m':'bajo 1,80 m'],['Desde adentro',vista,'','ojos a 1,60 m del piso']]);
  const dd=document.querySelector('#cX [data-k="xD"]');}
 
+
+/* ---------- Escalera al 2º piso ---------- */
+const STY={R:'Recta',L:'En L con descanso',U:'En U con descanso',C:'En L compensada',K:'Caracol',A:'Peldaños alternados'};
+const SDS={R:'Un solo tramo. Es la más cómoda y la más simple de construir, pero la que más largo ocupa.',
+ L:'Dos tramos en ángulo recto con un descanso en la esquina. Se apoya en dos muros.',
+ U:'Dos tramos paralelos que se devuelven en un descanso. Es la más corta de largo.',
+ C:'Como la de L, pero la esquina lleva 3 peldaños en abanico en vez del descanso. Ahorra espacio, pero los abanicos son angostos por el lado interior.',
+ K:'Gira alrededor de un pilar central y ocupa un círculo. Es difícil subir muebles por ella y es incómoda para niños y adultos mayores. El ancho es el del peldaño, desde el pilar hasta el borde.',
+ A:'Peldaños que se alternan para el pie izquierdo y el derecho, muy empinada. Sirve solo para un altillo o una mansarda, no como escalera principal.'};
+const SMAT={madera:'Madera',metal:'Metálica con peldaños de madera',hormigon:'Hormigón armado'};
+const UFV=41550.02;
+const PRC={madera:[11,17],metal:[15,35],hormigon:[32,48]};
+const PTF={R:1,L:1.15,U:1.25,C:1.1};
+function priceS(tp,m,n){let r=null;
+ if(tp==='K')r=m==='metal'?[15,50]:null;
+ else if(tp!=='A')r=PRC[m].map(v=>v*PTF[tp]);
+ if(!r)return null;const k=.5+.5*n/15;return r.map(v=>v*k)}
+const clp=v=>'$'+(Math.round(v/10000)*10000).toLocaleString('es-CL');
+const rect=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+function geoS(tp,p){const {t,ch,h,W,e,H}=p,els=[],go=[];let bw,bl,lineH=null,D=null,K=null,start;
+ const z=i=>i*ch;
+ if(tp==='R'){for(let i=1;i<=t;i++){els.push({p:rect(0,(i-1)*h,W,i*h),z:z(i),k:'t'});go.push(h)}bw=W;bl=t*h;start=[0,W];}
+ else if(tp==='L'||tp==='U'){const a=Math.ceil((t-1)/2),b=t-1-a,g=.1,yl=a*h;
+  for(let i=1;i<=a;i++){els.push({p:rect(0,(i-1)*h,W,i*h),z:z(i),k:'t'});go.push(h)}
+  if(tp==='L'){els.push({p:rect(0,yl,W,yl+W),z:z(a+1),k:'l'});go.push(W);
+   for(let j=1;j<=b;j++){els.push({p:rect(W+(j-1)*h,yl,W+j*h,yl+W),z:z(a+1+j),k:'t'});go.push(h)}bw=W+b*h;}
+  else{els.push({p:rect(0,yl,2*W+g,yl+W),z:z(a+1),k:'l'});go.push(W);
+   for(let j=1;j<=b;j++){els.push({p:rect(W+g,yl-j*h,2*W+g,yl-(j-1)*h),z:z(a+1+j),k:'t'});go.push(h)}bw=2*W+g;}
+  bl=yl+W;start=[0,W];}
+ else if(tp==='C'){const s=t-3,a=Math.ceil(s/2),b=s-a,yl=a*h;
+  for(let i=1;i<=a;i++){els.push({p:rect(0,(i-1)*h,W,i*h),z:z(i),k:'t'});go.push(h)}
+  const P=[W,yl],hit=th=>{const c=Math.cos(th),sn=Math.sin(th),t1=c<-1e-9?W/(-c):1e9,t2=sn>1e-9?W/sn:1e9,tt=Math.min(t1,t2);return [W+c*tt,yl+sn*tt]};
+  lineH=Math.PI*W/12;
+  for(let j=0;j<3;j++){const a0=Math.PI-j*Math.PI/6,a1=Math.PI-(j+1)*Math.PI/6,q=[P,hit(a0)];if(a0>3*Math.PI/4+1e-9&&a1<3*Math.PI/4-1e-9)q.push([0,yl+W]);q.push(hit(a1));els.push({p:q,z:z(a+1+j),k:'w'});go.push(lineH)}
+  for(let j=1;j<=b;j++){els.push({p:rect(W+(j-1)*h,yl,W+j*h,yl+W),z:z(a+3+j),k:'t'});go.push(h)}
+  bw=W+b*h;bl=yl+W;start=[0,W];}
+ else if(tp==='K'){const rc=.075,R=W+rc,N=Math.max(8,Math.ceil((2+e)/ch-1e-9)),al=2*Math.PI/N,rl=rc+W/2;D=2*R;lineH=2*Math.PI*rl/N;
+  K={cx:R,cy:R,R,rc,N,rl,rot:t*360/N};
+  for(let i=1;i<=t;i++){const a0=-Math.PI/2+(i-1)*al,a1=a0+al,q=[];for(let s=0;s<=8;s++){const a=a0+(a1-a0)*s/8;q.push([R+R*Math.cos(a),R+R*Math.sin(a)])}
+   q.push([R+rc*Math.cos(a1),R+rc*Math.sin(a1)],[R+rc*Math.cos(a0),R+rc*Math.sin(a0)]);els.push({p:q,z:z(i),k:'t'});go.push(lineH)}
+  bw=D;bl=D;start=[R,R+W];}
+ else{const Wa=Math.min(W,.7),g=ch/Math.tan(Math.PI/3);lineH=2*g;
+  for(let i=1;i<=t;i++){const L=i%2?[0,Wa/2]:[Wa/2,Wa];els.push({p:rect(L[0],(i-1)*g,L[1],(i+1)*g),z:z(i),k:'t'});go.push(g)}
+  bw=Wa;bl=(t+1)*g;start=[0,Wa];}
+ const zc=H-e-2.1;let hx0=1e9,hy0=1e9,hx1=-1e9,hy1=-1e9;
+ els.forEach(o=>{if(o.z>zc+1e-9)o.p.forEach(([x,y])=>{hx0=Math.min(hx0,x);hy0=Math.min(hy0,y);hx1=Math.max(hx1,x);hy1=Math.max(hy1,y)})});
+ if(tp==='K'){hx0=-.05;hy0=-.05;hx1=D+.05;hy1=D+.05}
+ const hole=hx1>hx0?{x0:hx0,y0:hy0,x1:hx1,y1:hy1}:null;
+ const ar=q=>{let s=0;for(let i=0;i<q.length;i++){const [a,b]=q[i],[c,d]=q[(i+1)%q.length];s+=a*d-b*c}return Math.abs(s)/2};
+ const area=tp==='K'?Math.PI*K.R*K.R:els.reduce((s,o)=>s+ar(o.p),0)-(tp==='A'?t*(bw/2)*lineH/2:0);
+ return {els,go,bw,bl,lineH,D,K,hole,area,start,zc}}
+function calcS(tp){tp=tp||S.sT;const H=S.sH,e=S.sE,W=S.sW;
+ let n=tp==='A'?Math.ceil(H/.2-1e-9):Math.ceil(H/(S.sC/100)-1e-9);const ch=H/n,t=n-1,h=S.sh;
+ const G=geoS(tp,{n,t,ch,h,W,e,H}),hh=tp==='K'||tp==='A'?G.lineH:h;
+ return {tp,H,e,W,n,t,ch,h,hh,bl2:2*ch+hh,...G}}
+function drawS(){const sv=$('svS'),Wd=sv.clientWidth,Ht=sv.clientHeight;if(!Wd||!Ht)return;
+ const c=calcS(),tp=c.tp,bw=c.bw,bl=c.bl;
+ const m=mapper(Wd,Ht,-.7,bw+1.1,-1.45,bl+.5,8);M.S=m;const {R,P,L,Tx,dimH,dimV,X,Y,pts,s}=kit(m);
+ let o=DEFS+`<defs><marker id="arS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>`;
+ const sw=tp==='K'?[c.K.R-.9,c.K.R]:[0,tp==='A'?bw:c.W],sy=tp==='K'?[0,c.W]:[-.9,0];
+ o+=R(sw[0],sy[0],sw[1],sy[1],'style="fill:none;stroke:var(--mute);stroke-width:1.4;stroke-dasharray:6 4"');
+ if((sw[1]-sw[0])*s>54)if(tp!=='K')o+=Tx((sw[0]+sw[1])/2,-.45,'libre 0,90','text-anchor="middle" style="fill:var(--mute)"',0,4);
+ if(tp==='K'){const k=c.K;o+=`<circle cx="${X(k.cx)}" cy="${Y(k.cy)}" r="${(k.R*s).toFixed(1)}" style="fill:var(--bg);stroke:var(--p2);stroke-width:1.5"/>`}
+ c.els.forEach((e,i)=>{const fl=e.k==='l'?'color-mix(in srgb,var(--p2) 30%,var(--bg))':e.k==='w'&&c.lineH<.2?'url(#HL)':'var(--p2f)';
+  o+=P(e.p,`style="fill:${fl};stroke:${e.k==='w'?'var(--warn)':'var(--p2)'};stroke-width:1.3;stroke-linejoin:round"`)});
+ if(tp==='K'){const k=c.K;o+=`<circle cx="${X(k.cx)}" cy="${Y(k.cy)}" r="${(k.rc*s).toFixed(1)}" style="fill:var(--ink)"/>`}
+ const cen=c.els.map(e=>{const n=e.p.length;let x=0,y=0;e.p.forEach(([a,b])=>{x+=a;y+=b});return [x/n,y/n]});
+ const path=tp==='K'?c.els.map((e,i)=>{const k=c.K,a=-Math.PI/2+(i+.5)*2*Math.PI/k.N;return [k.cx+k.rl*Math.cos(a),k.cy+k.rl*Math.sin(a)]}):tp==='A'?[[bw/2,0],[bw/2,bl]]:cen;
+ const fs=Math.min(...c.go.filter((g,i)=>c.els[i].k!=='l'))*s;
+ if(fs>15)c.els.forEach((e,i)=>{if(e.k!=='l'&&tp!=='K')o+=Tx(cen[i][0],cen[i][1],i+1,'text-anchor="middle" style="fill:var(--mute);font-size:11px"',0,4)});
+ o+=`<polyline points="${pts(path)}" style="fill:none;stroke:var(--ink);stroke-width:1.4" marker-end="url(#arS)"/>`+`<circle cx="${X(path[0][0])}" cy="${Y(path[0][1])}" r="3.5" style="fill:var(--ink)"/>`;
+ o+=Tx(path[0][0],path[0][1],'sube','text-anchor="start" style="font-weight:600"',7,tp==='K'?-6:14);
+ if(c.hole){const hz=c.hole;o+=R(hz.x0,hz.y0,hz.x1,hz.y1,'style="fill:none;stroke:var(--ras);stroke-width:2;stroke-dasharray:8 5"');
+  o+=Tx(hz.x1,hz.y1,'hueco '+f(hz.y1-hz.y0)+' × '+f(hz.x1-hz.x0),'text-anchor="end" style="fill:var(--ras);font-weight:600"',0,-6);}
+ if(tp==='K')o+=dimH(0,c.D,-1.2,'Ø '+f(c.D)+' m','var(--p2)');
+ else o+=dimH(0,bw,-1.2,f(bw)+' m','var(--p2)');
+ o+=dimV(bw+.4,0,bl,f(bl)+' m','var(--p2)',1);
+ sv.innerHTML=o;}
+function drawS2(){const sv=$('svS2'),Wd=sv.clientWidth,Ht=sv.clientHeight;if(!Wd||!Ht)return;
+ const c=calcS(),H=c.H,e=c.e,xs=[0];c.go.forEach(g=>xs.push(xs[xs.length-1]+g));const X0=xs[c.t];
+ const m=mapper(Wd,Ht,-1.3,X0+1.5,-.35,H+.75,8);M.S2=m;const {R,P,L,Tx,dimH,dimV,X,Y,pts,s}=kit(m);
+ let o=DEFS;
+ let k0=1;while(k0<=c.t&&k0*c.ch<=c.zc+1e-9)k0++;const xe=k0<=c.t?xs[k0-1]:X0,zf=(k0-1)*c.ch,free=H-e-zf;
+ const prof=[[0,0]];for(let k=1;k<=c.n;k++){const x=k<=c.t?xs[k-1]:X0;prof.push([x,(k-1)*c.ch],[x,k*c.ch]);if(k<=c.t)prof.push([xs[k],k*c.ch])}
+ const sof=[[X0,H-e]];for(let k=c.t;k>=1;k--)sof.push([xs[k],Math.max(0,k*c.ch-.2)]);
+ o+=P(prof.concat(sof),'style="fill:var(--p2f);stroke:var(--p2);stroke-width:1.6;stroke-linejoin:round"');
+ c.go.forEach((g,i)=>{if(c.els[i].k==='l')o+=L(xs[i],(i+1)*c.ch,xs[i+1],(i+1)*c.ch,'style="stroke:var(--p2);stroke-width:4"')});
+ if(xe>-1.3)o+=R(-1.3,H-e,xe,H,'style="fill:var(--p1f);stroke:var(--p1);stroke-width:1.3"');
+ o+=R(X0,H-e,X0+1.5,H,'style="fill:var(--p1f);stroke:var(--p1);stroke-width:1.3"');
+ o+=L(-1.3,0,X0+1.5,0,'style="stroke:var(--ink);stroke-width:2"');
+ o+=Tx(-1.25,0,'1er piso','style="fill:var(--mute)"',0,-6)+Tx(X0+1.45,H,'2º piso','text-anchor="end" style="fill:var(--mute)"',0,-6);
+ const hd=[];for(let k=1;k<=c.t;k++)hd.push([xs[k-1],k*c.ch+2.1]);
+ o+=`<polyline points="${pts(hd.filter(([x,y])=>y<=H+.7))}" style="fill:none;stroke:var(--ras);stroke-width:1.5;stroke-dasharray:6 4"/>`;
+ const hdl=hd.find(([x,y])=>y<=H+.7);if(hdl)o+=Tx(hdl[0],hdl[1],'2,10 libre','style="fill:var(--ras);font-weight:600"',4,-6);
+ const pm=[];for(let k=1;k<=c.t;k++)pm.push([xs[k-1]+c.go[k-1]/2,k*c.ch+.9]);
+ o+=`<polyline points="${pts(pm)}" style="fill:none;stroke:var(--esc);stroke-width:2"/>`;
+ if(xe>0&&xe<X0)o+=dimV(xe,zf,H-e,f(free),free>=2.1-.004?'var(--ok)':'var(--bad)',-1);
+ if(xe<X0&&(c.tp==='R'||c.tp==='A'))o+=dimH(xe,X0,H+.42,'hueco '+f(X0-xe),'var(--ras)');
+ o+=dimV(X0+.75,0,H,f(H),'var(--p2)',1);
+ const mi=Math.max(1,Math.floor(c.t/3));if(c.go[mi-1]*s>34&&c.els[mi-1].k==='t'){o+=Tx(xs[mi-1]+c.go[mi-1]/2,mi*c.ch,f(c.hh*100,0),'text-anchor="middle" style="fill:var(--p2);font-weight:600"',0,-6);
+  o+=Tx(xs[mi-1],(mi-.5)*c.ch,f(c.ch*100,1),'text-anchor="end" style="fill:var(--p2);font-weight:600"',-5,4)}
+ sv.innerHTML=o;}
+function verdS(c){const tp=c.tp,no=[],mid=[];const cm=v=>f(v*100,v*100%1?1:0)+' cm';
+ if(tp==='A'){mid.push('es una escalera solo para altillo o mansarda, no como escalera principal')}
+ if(c.ch>.18+1e-4&&tp!=='A')no.push('la contrahuella mide '+cm(c.ch)+' y la referencia es 18 cm como máximo');
+ if(c.ch<.13-1e-4)mid.push('la contrahuella mide '+cm(c.ch)+', bajo los 13 cm de la referencia');
+ if('RLUC'.includes(tp)){if(c.h<.25-1e-4)no.push('la huella mide '+cm(c.h)+' y la referencia pide 28 cm');else if(c.h<.28-1e-4)mid.push('la huella mide '+cm(c.h)+', bajo los 28 cm de la referencia')}
+ if(tp==='C'){if(c.lineH<.2)no.push('los abanicos miden '+cm(c.lineH)+' en el centro y el DS 49 pide 20 cm');else mid.push('los abanicos miden '+cm(c.lineH)+' en el centro: cumplen los 20 cm del DS 49, pero son más angostos que el resto')}
+ if(tp==='K'){if(c.lineH<.2)no.push('el peldaño mide '+cm(c.lineH)+' en la línea de huella; conviene 20 cm o más');if(c.D<1.3)no.push('un diámetro de '+f(c.D)+' m es muy estrecho');else if(c.D<1.4)mid.push('un diámetro de '+f(c.D)+' m es estrecho; para uso diario conviene 1,40 m o más');
+  if(!no.length)mid.push('sirve, pero cuesta subir muebles y es incómoda para niños y adultos mayores')}
+ if(tp!=='A'&&tp!=='K'){if(c.W<.7-1e-4)no.push('un ancho de '+f(c.W)+' m es muy angosto');else if(c.W<.8-1e-4)mid.push('un ancho de '+f(c.W)+' m es angosto; conviene 0,80 m o más')}
+ if(tp!=='A'){const b=c.bl2;if(b<.59||b>.66)mid.push('2 contrahuellas más la huella suman '+cm(b)+', fuera de lo cómodo (61 a 64 cm)');else if(b<.61-1e-4||b>.64+1e-4)mid.push('2 contrahuellas más la huella suman '+cm(b)+', algo fuera de lo cómodo (61 a 64 cm)')}
+ return {k:no.length?'no':mid.length?'mid':'ok',no,mid}}
+function readS(){const c=calcS(),tp=c.tp,v=verdS(c);
+ const esp=tp==='K'?'un círculo de '+f(c.D)+' m de diámetro':f(c.bl)+' × '+f(c.bw)+' m';
+ const pel=c.n+' contrahuellas de '+f(c.ch*100,1)+' cm';
+ ST('stS',v.k,v.k==='ok'?`<b>Cumple las medidas de referencia.</b> ${pel} y huellas de ${f(c.h*100,0)} cm. Ocupa ${esp} en planta.`
+  :v.k==='mid'?`<b>Se puede, con reparos:</b> ${v.mid.join('; ')}. Ocupa ${esp} en planta.`
+  :`<b>No cumple:</b> ${v.no.join('; ')}.${v.mid.length?' Además, '+v.mid.join('; ')+'.':''}`);
+ const chc=c.ch>.18+1e-4&&tp!=='A'?'no':'good',b=c.bl2,bc=b<.61-1e-4||b>.64+1e-4?'mid':'good';
+ const hu=tp==='K'?[f(c.lineH*100,0)+' cm','','en la línea de huella, a '+f(c.K.rl)+' m del centro']:tp==='C'?[f(c.h*100,0)+' / '+f(c.lineH*100,0)+' cm',c.lineH<.2?'no':'mid','en los tramos / en el centro de los abanicos']:tp==='A'?[f(c.lineH*100,0)+' cm','mid','por cada pie']:[f(c.h*100,0)+' cm',c.h<.28-1e-4?(c.h<.25?'no':'mid'):'good','28 cm o más'];
+ const hz=c.hole;
+ FG('fgS',[['Contrahuellas',c.n+' × '+f(c.ch*100,1)+' cm',chc,'referencia: entre 13 y 18 cm'],['Huella',hu[0],hu[1],hu[2]],
+  ['Regla 2ch + h',f(b*100,1)+' cm',tp==='A'?'':bc,'cómoda entre 61 y 64 cm'],['Espacio en planta',tp==='K'?'Ø '+f(c.D)+' m':f(c.bl)+' × '+f(c.bw)+' m','',f(c.area,1)+' m², más 0,90 m libres al pie'],
+  ['Hueco en la losa',hz?f(hz.y1-hz.y0)+' × '+f(hz.x1-hz.x0)+' m':'—','','para dejar 2,10 m de altura libre'],['Inclinación',f(Math.atan(c.ch/c.hh)*180/Math.PI,0)+'°','',tp==='K'?'gira '+f(c.K.rot,0)+'° en total':c.t+' huellas']]);
+ const pr=priceS(tp,S.sM,c.n);
+ $('prS').innerHTML=`<span>Precio de referencia · ${SMAT[S.sM]}</span>`+(pr?`<b>${clp(pr[0]*UFV)} a ${clp(pr[1]*UFV)}</b><small>${f(pr[0],0)} a ${f(pr[1],0)} UF, con instalación, baranda, gastos generales, utilidad e IVA. UF del 15-12-2026: $41.550.</small>`
+  :`<b>A cotizar</b><small>${tp==='A'?'No hay un precio publicado para este tipo de escalera.':'Esta combinación no tiene un precio publicado. La caracol se cotiza en metal.'}</small>`)
+  +`<small>Rango armado con la tabla de precios referenciales DS 27 de la Región de Coquimbo 2026 (MINVU), el generador de precios CYPE para Chile y Habitissimo Chile. Cada escalera se cotiza aparte.</small>`;
+ $('dsS').textContent=SDS[tp];
+ const dis=tp==='K'||tp==='A';document.querySelectorAll('#cS [data-k="sh"]').forEach(x=>{x.disabled=dis;x.closest('label').style.opacity=dis?.5:1});
+ const dC=tp==='A';document.querySelectorAll('#cS [data-k="sC"]').forEach(x=>{x.disabled=dC;x.closest('label').style.opacity=dC?.5:1});
+ $('tbS').innerHTML=`<thead><tr><th>Tipo</th><th>Planta</th><th>m²</th><th>Precio ref.</th></tr></thead><tbody>${Object.keys(STY).map(k=>{const d=calcS(k),p=priceS(k,S.sM,d.n),vv=verdS(d);
+  return `<tr class="${k===tp?'on':''}"><td><button type="button" class="lk" data-st="${k}">${STY[k]}</button></td><td>${k==='K'?'Ø '+f(d.D):f(d.bl)+' × '+f(d.bw)}</td><td>${f(d.area,1)}</td><td>${p?f(p[0]*UFV/1e6,1)+' a '+f(p[1]*UFV/1e6,1)+' M':'a cotizar'}</td></tr>`}).join('')}</tbody><caption class="note" style="caption-side:bottom;text-align:left;padding-top:6px">Con ${f(c.H)} m de piso a piso, ${f(c.W)} m de ancho y precios en millones de pesos para ${SMAT[S.sM].toLowerCase()}. Toca un tipo para verlo.</caption>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;S.sT=b.dataset.st;render();});
 /* ---------- Zonas ---------- */
 function drawZ(){const g=['La Serena','Coquimbo'];
  $('zg').innerHTML=g.map(n=>`<div><h3>${n}</h3><div class="zw"><table class="ztab"><thead><tr><th>Zona</th><th>Antejardín</th><th>Ocupación</th><th>Constr.</th><th>Altura</th><th></th></tr></thead><tbody>${ZONAS.filter(z=>z[1]===n).map(z=>`<tr class="${S.zona===z[0]?'on':''}"><td>${z[2]}${z[7]?`<br><span class="note">${z[7]}</span>`:''}</td><td>${f(z[3],0)} m</td><td>${f(z[4])}</td><td>${f(z[5],2)}</td><td>${f(z[6],0)} m</td><td><button data-z="${z[0]}" aria-label="Usar ${z[2]}">${S.zona===z[0]?'En uso':'Usar'}</button></td></tr>`).join('')}</tbody></table></div></div>`).join('');}
@@ -759,6 +940,7 @@ const IC={
  muro:'<path d="M4 35h32"/><rect x="18" y="5" width="4" height="30"/><path d="M6 35V17h10M24 35V12h10v23"/>',
  coeficientes:'<rect x="5" y="5" width="30" height="30"/><rect x="10" y="15" width="15" height="15"/><path d="M5 11h30"/>',
  permiso:'<path d="M10 4h14l6 6v26H10zM24 4v6h6M14 19h12M14 25h12M14 31h7"/>',
+ escalera:'<path d="M5 35h8v-7h7v-7h7v-7h8"/><path d="M5 35h30V14"/><path d="M9 24l20-17" stroke-dasharray="3 3"/>',
  fuentes:'<path d="M8 6h20a4 4 0 014 4v24H12a4 4 0 01-4-4zM12 30h20M8 30V10"/>',
  acerca:'<rect x="6" y="6" width="28" height="28" rx="5"/><rect x="11" y="11" width="12" height="11"/><circle cx="23" cy="22" r="7"/>'};
 const ITEMS=[
@@ -772,6 +954,7 @@ const ITEMS=[
  ['muro','Muro en el deslinde','Resistencia al fuego del muro divisorio','stE'],
  ['coeficientes','Coeficientes','Cuánto se puede cubrir y construir','stF'],
  ['permiso','Qué permiso pide','Obra menor, permiso o regularización',''],
+ ['escalera','Escalera al 2º piso','Cuánto espacio ocupa cada tipo y qué medidas pide','stS'],
  ['fuentes','Fuentes y alcance','Artículos, circulares y enlaces',''],
  ['acerca','Acerca de P&amp;M Constructora','Quién hizo esta aplicación y a quién pertenece','']];
 const icon=id=>`<svg viewBox="0 0 40 40" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round">${IC[id]}</svg>`;
@@ -802,6 +985,7 @@ const CT={
  cE:[['mP','Pisos de la vivienda','s',[1,2,3,4,5,6].map(n=>[String(n),n+(n>1?' pisos':' piso')])],['mH2','Altura de la casa vecina (m)','r',2.4,14,.05],['mC','Mostrar como muro cortafuego','c']],
  cF:[['c1e','Huella existente, 1er piso (m²)','n',0,5000,1],['cte','Construido existente total (m²)','n',0,20000,1],['c1n','Ampliación en 1er piso (m²)','n',0,5000,1],['c2n','Ampliación en pisos altos (m²)','n',0,20000,1],['cH','Altura total proyectada (m)','n',0,80,.1]],
  cX:[['xT','Dónde va la ventana','s',[['fachada','Muro vertical común'],['techo','En el techo o un plano inclinado'],['ados','Sobre un muro de adosamiento']]],['xS','Borde inferior sobre el piso (m)','r',0,3.2,.05],['xD','Distancia del 2º piso al deslinde (m)','r',0,6,.05],['xH','Altura del edificio (m)','r',5.7,10,.05],['xL','Ventana solo de luz, con reja de hierro y malla de 3 cm','c']],
+ cS:[['sT','Tipo de escalera','s',[['R','Recta'],['L','En L con descanso'],['U','En U con descanso'],['C','En L compensada (abanico)'],['K','Caracol'],['A','Peldaños alternados (altillo)']]],['sH','Altura de piso a piso (m)','r',2.4,3,.01],['sW','Ancho de la escalera (m)','r',.6,1.2,.05],['sh','Huella (m)','r',.24,.32,.01],['sC','Contrahuella máxima (cm)','r',15,19,.5],['sE','Espesor de la losa del 2º piso (m)','r',.12,.3,.01],['sM','Material','s',[['madera','Madera'],['metal','Metálica con peldaños de madera'],['hormigon','Hormigón armado']]]],
  cG:[['tM','Superficie de la ampliación (m²)','n',0,5000,1],['tT','Tipo de vivienda','s',[['normal','Vivienda corriente'],['social','Vivienda social o progresiva']]],['tR','La ampliación ya está construida sin permiso','c']]};
 const GL=[['ant','Antejardín (m)','n',0,12,.5],['cos','Ocupación de suelo','n',0,1,.05],['cas','Constructibilidad','n',0,20,.1],['hmax','Altura máxima (m)','n',2,80,.5],['ang','Rasante (°)','n',30,85,1],['fr','Frente del terreno (m)','n',5,40,.5],['fo','Fondo del terreno (m)','n',8,80,.5]];
 const inp=([k,t,ty,a,b,st])=>ty==='c'?`<label class="ck"><input type="checkbox" data-k="${k}">${t}</label>`
@@ -835,10 +1019,12 @@ drag($('svC2'),'C2',(dx,dy,s)=>{S.aHi=r2(s.aHi+dy)});
 drag($('svD'),'D',(dx,dy,s)=>{S.wD=r2(s.wD+dx);S.wS=r2(s.wS+dy)});
 drag($('svE'),'E',(dx,dy,s)=>{S.mH2=r2(s.mH2+dy)});
 drag($('svX'),'X',(dx,dy,s)=>{S.xD=r2(s.xD+dx);S.xS=r2(s.xS+dy)});
+drag($('svS'),'S',(dx,dy,s)=>{S.sW=r2(s.sW+dx)});
+drag($('svS2'),'S2',(dx,dy,s)=>{S.sH=Math.round((s.sH+dy)*100)/100});
 
 let raf=0;
 function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{fix();
- for(const fn of [drawA,readA,drawB,readB,drawC,drawC2,readC,drawD,readD,drawE,readE,drawF,readF,readG,drawX,readX,drawZ,ui]){try{fn()}catch(err){console.error(err)}}
+ for(const fn of [drawA,readA,drawB,readB,drawC,drawC2,readC,drawD,readD,drawE,readE,drawF,readF,readG,drawX,readX,drawS,drawS2,readS,drawZ,ui]){try{fn()}catch(err){console.error(err)}}
  sync();save();})}
 $('rst').onclick=()=>{S={...DEF};render()};
 /* ---------- Dibujo a la vista mientras se mueven los controles ---------- */
@@ -864,7 +1050,7 @@ let lr=0;const relay=()=>{cancelAnimationFrame(lr);lr=requestAnimationFrame(lay)
 addEventListener('resize',relay);addEventListener('hashchange',()=>setTimeout(lay,0));NARROW.addEventListener('change',relay);
 document.addEventListener('click',e=>{const bt=e.target.closest('[data-preset]');if(!bt)return;Object.assign(S,JSON.parse(bt.dataset.preset));render();
  const fg=bt.closest('.view')?.querySelector('.fig');if(fg&&!NARROW.matches)fg.scrollIntoView({behavior:'smooth',block:'center'});else if(fg)fg.closest('.figcol').scrollIntoView({behavior:'smooth',block:'start'});});
-const ro=new ResizeObserver(()=>render());['fA','fB','fC','fC2','fD','fE','fF','fX'].forEach(id=>ro.observe($(id)));
+const ro=new ResizeObserver(()=>render());['fA','fB','fC','fC2','fD','fE','fF','fX','fS','fS2'].forEach(id=>ro.observe($(id)));
 route();lay();
 }
 </script>
