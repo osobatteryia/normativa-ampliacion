@@ -556,7 +556,7 @@ function drawC2(){const sv=$('svC2'),W=sv.clientWidth,H=sv.clientHeight;if(!W||!
  let o=DEFS+`<defs><clipPath id="cC"><polygon points="${pts(lim)}"/></clipPath></defs>`;
  o+=P(lim,'style="fill:color-mix(in srgb,var(--ok) 11%,transparent);stroke:none"');
  o+=R(-2.9,-.9,xR,0,'style="fill:var(--panel)"');
- o+=Tx(-1.45,-.5,'Terreno vecino','text-anchor="middle" style="fill:var(--mute)"',0,4)+Tx(3.6,-.5,'Tu terreno','text-anchor="middle" style="fill:var(--mute)"',0,4);
+ o+=Tx(-1.45,-.5,'Terreno vecino','text-anchor="middle" style="fill:var(--mute)"',0,4)+Tx(5.3,-.5,'Tu terreno','text-anchor="middle" style="fill:var(--mute)"',0,4);
  o+=P([[-2.7,0],[-2.7,2.2],[-1.55,2.9],[-.45,2.2],[-.45,0]],'style="fill:var(--p1f);stroke:var(--p1)"')+Tx(-1.57,1,'Casa','text-anchor="middle" style="fill:var(--mute)"')+Tx(-1.57,1,'vecina','text-anchor="middle" style="fill:var(--mute)"',0,15);
  o+=P([[3.4,0],[3.4,2.5],[xR,2.5],[xR,0]],'style="fill:var(--p1f);stroke:var(--p1)"')+Tx((3.4+xR)/2,1.1,'Casa existente','text-anchor="middle" style="fill:var(--mute)"');
  o+=L(-2.9,0,xR,0,'style="stroke:var(--ink);stroke-width:2"');
@@ -565,7 +565,7 @@ function drawC2(){const sv=$('svC2'),W=sv.clientWidth,H=sv.clientHeight;if(!W||!
  const blk=[[0,0],[b,0],[b,S.aHi],[0,S.aHd]];
  o+=P(blk,'style="fill:url(#HL);stroke:var(--bad);stroke-width:1.5"');
  o+=`<g clip-path="url(#cC)">${P(blk,'style="fill:var(--p2f);stroke:var(--p2);stroke-width:2.5"')}</g>`;
- o+=Tx(b/2,Math.min(S.aHd,S.aHi)/2,'Adosado','text-anchor="middle" style="fill:var(--p2);font-weight:600"',0,4);
+ o+=Tx(b/2+.15,Math.min(.55,Math.min(S.aHd,S.aHi)/2),'Adosado','text-anchor="middle" style="fill:var(--p2);font-weight:600"',0,4);
  if(est){o+=L(0,2.5,xR-.1,2.5,'style="stroke:var(--ras);stroke-width:2.2"')+Tx(xR-.1,2.5,'cubierta máx. 2,50','text-anchor="end" style="fill:var(--ras);font-weight:600"',0,-6)+Tx(0,1.4,'sin muro de adosamiento','text-anchor="end" style="fill:var(--mute)"',-8,0);}
  else{
   o+=`<polyline points="${pts([[0,0],[0,3.5],[yT-3.5,yT]])}" style="fill:none;stroke:var(--ras);stroke-width:2.6"/>`;
@@ -575,10 +575,10 @@ function drawC2(){const sv=$('svC2'),W=sv.clientWidth,H=sv.clientHeight;if(!W||!
   o+=R(-.2,0,0,c.muro,'style="fill:var(--ink)"');
   const lo=S.aHd<=S.aHi,xg=lo?0:b,yg=Math.min(S.aHd,S.aHi);
   o+=`<path d="M${n1(X(xg)+(lo?2:-12))},${n1(Y(yg)-3)} v7 h10 v-7" style="fill:none;stroke:var(--p2);stroke-width:2.2"/>`;
-  o+=num(0,c.muro/2,1,-16,0)+num(0,3.5,2,-16,0)+num(1.9,5.4,3,-14,-12)+num(xg,yg,4,lo?7:-7,-20);
+  o+=num(0,c.muro/2,1,-16,0)+num(0,3.5,2,-16,0)+num(1.9,5.4,3,-14,-12)+num(xg,yg,4,lo?22:-22,18);
  }
  o+=dimV(b+.3,0,S.aHi,f(S.aHi),c.okI?'var(--p2)':'var(--bad)',1);
- if(S.aHd>1.2)o+=dimV(.4,0,S.aHd,f(S.aHd),c.okH?'var(--p2)':'var(--bad)',1);
+ if(S.aHd>1.6)o+=dimV(.4,0,S.aHd,f(S.aHd),c.okH?'var(--p2)':'var(--bad)',1);
  o+=dimH(0,b,-.62,f(b)+' m','var(--p2)');
  sv.innerHTML=o;}
 function readC(){const c=calcC(),bad=[];
