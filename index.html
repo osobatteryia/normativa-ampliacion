@@ -378,7 +378,7 @@ a{color:var(--p2)}
 
 <section class="view band" id="escalera" hidden><div class="in">
 <h2>Escalera al segundo piso</h2>
-<p class="lead">Elige el tipo de escalera y la altura de piso a piso. La lámina calcula los peldaños, cuánto espacio ocupa en planta, el hueco que hay que dejar en la losa y un precio de referencia.</p>
+<p class="lead">Elige el tipo de escalera y la altura de piso a piso. La lámina la muestra en planta, en corte y de costado, y calcula los peldaños, cuánto espacio ocupa en planta, el hueco que hay que dejar en la losa y un precio de referencia.</p>
 <div class="answer" style="margin-bottom:14px"><h3>¿Qué exige la norma para la escalera de una casa?</h3>
 <p>La OGUC <b>no fija medidas para la escalera interior de una vivienda unifamiliar</b>. Sus reglas de escaleras son para las áreas comunes de edificios y para los edificios de uso público (art. 4.2.1). Por eso esta lámina usa como referencia lo que la OGUC pide a esas escaleras, que también es la buena práctica en una casa:</p>
 <ul class="t">
@@ -392,6 +392,7 @@ a{color:var(--p2)}
  <div class="figcol">
   <div class="cap"><span>Planta · sube hacia arriba</span><span>arrastra ↔ el ancho</span></div><div class="fig sm" id="fS"><svg id="svS" role="img" aria-label="Planta de la escalera con su espacio y el hueco en la losa"></svg></div>
   <div class="cap"><span>Corte por la línea de huella</span><span>arrastra ↕ la altura</span></div><div class="fig sm v" id="fS2"><svg id="svS2" role="img" aria-label="Corte de la escalera con la losa del segundo piso y la altura libre"></svg></div>
+  <div class="cap"><span>Vista lateral · mirada desde la derecha</span><span>arrastra ↕ la altura</span></div><div class="fig sm v" id="fS3"><svg id="svS3" role="img" aria-label="Vista lateral de la escalera"></svg></div>
   <div class="legend"><span><i style="background:var(--p2f);border:1px solid var(--p2)"></i>peldaños</span><span><i style="background:color-mix(in srgb,var(--p2) 30%,var(--bg));border:1px solid var(--p2)"></i>descanso</span><span><i style="border:2px dashed var(--ras)"></i>hueco en la losa</span><span><i style="border:2px dashed var(--mute)"></i>espacio libre al pie</span><span><i style="background:var(--p1f);border:1px solid var(--p1)"></i>losa</span></div>
   <table class="d" id="tbS"></table>
  </div>
@@ -890,6 +891,27 @@ function drawS2(){const sv=$('svS2'),Wd=sv.clientWidth,Ht=sv.clientHeight;if(!Wd
  const mi=Math.max(1,Math.floor(c.t/3));if(c.go[mi-1]*s>34&&c.els[mi-1].k==='t'){o+=Tx(xs[mi-1]+c.go[mi-1]/2,mi*c.ch,f(c.hh*100,0),'text-anchor="middle" style="fill:var(--p2);font-weight:600"',0,-6);
   o+=Tx(xs[mi-1],(mi-.5)*c.ch,f(c.ch*100,1),'text-anchor="end" style="fill:var(--p2);font-weight:600"',-5,4)}
  sv.innerHTML=o;}
+function drawS3(){const sv=$('svS3'),Wd=sv.clientWidth,Ht=sv.clientHeight;if(!Wd||!Ht)return;
+ const c=calcS(),H=c.H,e=c.e,tp=c.tp,bl=c.bl;
+ const m=mapper(Wd,Ht,-1.3,bl+1.2,-.62,H+.75,8);M.S3=m;const {R,P,L,Tx,dimH,dimV,X,Y,pts,s}=kit(m);
+ let o=DEFS;
+ const bx=c.els.map(el=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;el.p.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});return {x0,x1,y0,y1,xc:(x0+x1)/2,z:el.z,k:el.k}});
+ const xm=Math.max(...bx.map(b=>b.x1)),xn=Math.min(...bx.map(b=>b.x0)),mid=(xm+xn)/2;
+ const ord=bx.map((b,i)=>[b,i]).sort((a,b)=>a[0].xc-b[0].xc);
+ const tk=Math.min(c.ch,tp==='A'?.05:c.ch);
+ if(tp==='K'){const k=c.K;o+=R(k.cx-k.rc,0,k.cx+k.rc,H,'style="fill:var(--ink);opacity:.75"');}
+ ord.forEach(([b])=>{const far=b.xc<mid-1e-6&&(tp==='U'||tp==='K'),op=far?.45:1;
+  const fl=b.k==='l'?'color-mix(in srgb,var(--p2) 30%,var(--bg))':'var(--p2f)';
+  o+=R(b.y0,b.z-tk,b.y1,b.z,`style="fill:${fl};stroke:var(--p2);stroke-width:1.2;opacity:${op}"`)});
+ const hz=c.hole;const sl=[[-1.3,hz?hz.y0:bl+1.2],[hz?hz.y1:bl+1.2,bl+1.2]];
+ sl.forEach(([a,b])=>{if(b>a)o+=R(a,H-e,b,H,'style="fill:var(--p1f);stroke:var(--p1);stroke-width:1.3"')});
+ if(hz){o+=R(hz.y0,H-e,hz.y1,H,'style="fill:none;stroke:var(--ras);stroke-width:1.5;stroke-dasharray:6 4"');
+  if(hz.y1>-1.3&&(hz.y1-hz.y0)*s>60)o+=Tx((hz.y0+hz.y1)/2,H,'hueco','text-anchor="middle" style="fill:var(--ras);font-weight:600"',0,-6);}
+ o+=L(-1.3,0,bl+1.2,0,'style="stroke:var(--ink);stroke-width:2"');
+ o+=Tx(-1.25,0,'1er piso','style="fill:var(--mute)"',0,-6);
+ o+=dimH(0,bl,-Math.max(.3,26/s),f(bl)+' m','var(--p2)');
+ o+=dimV(bl+.6,0,H,f(H),'var(--p2)',1);
+ sv.innerHTML=o;}
 function verdS(c){const tp=c.tp,no=[],mid=[];const cm=v=>f(v*100,v*100%1?1:0)+' cm';
  if(tp==='A'){mid.push('es una escalera solo para altillo o mansarda, no como escalera principal')}
  if(c.ch>.18+1e-4&&tp!=='A')no.push('la contrahuella mide '+cm(c.ch)+' y la referencia es 18 cm como máximo');
@@ -1021,10 +1043,11 @@ drag($('svE'),'E',(dx,dy,s)=>{S.mH2=r2(s.mH2+dy)});
 drag($('svX'),'X',(dx,dy,s)=>{S.xD=r2(s.xD+dx);S.xS=r2(s.xS+dy)});
 drag($('svS'),'S',(dx,dy,s)=>{S.sW=r2(s.sW+dx)});
 drag($('svS2'),'S2',(dx,dy,s)=>{S.sH=Math.round((s.sH+dy)*100)/100});
+drag($('svS3'),'S3',(dx,dy,s)=>{S.sH=Math.round((s.sH+dy)*100)/100});
 
 let raf=0;
 function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{fix();
- for(const fn of [drawA,readA,drawB,readB,drawC,drawC2,readC,drawD,readD,drawE,readE,drawF,readF,readG,drawX,readX,drawS,drawS2,readS,drawZ,ui]){try{fn()}catch(err){console.error(err)}}
+ for(const fn of [drawA,readA,drawB,readB,drawC,drawC2,readC,drawD,readD,drawE,readE,drawF,readF,readG,drawX,readX,drawS,drawS2,drawS3,readS,drawZ,ui]){try{fn()}catch(err){console.error(err)}}
  sync();save();})}
 $('rst').onclick=()=>{S={...DEF};render()};
 /* ---------- Dibujo a la vista mientras se mueven los controles ---------- */
@@ -1050,7 +1073,7 @@ let lr=0;const relay=()=>{cancelAnimationFrame(lr);lr=requestAnimationFrame(lay)
 addEventListener('resize',relay);addEventListener('hashchange',()=>setTimeout(lay,0));NARROW.addEventListener('change',relay);
 document.addEventListener('click',e=>{const bt=e.target.closest('[data-preset]');if(!bt)return;Object.assign(S,JSON.parse(bt.dataset.preset));render();
  const fg=bt.closest('.view')?.querySelector('.fig');if(fg&&!NARROW.matches)fg.scrollIntoView({behavior:'smooth',block:'center'});else if(fg)fg.closest('.figcol').scrollIntoView({behavior:'smooth',block:'start'});});
-const ro=new ResizeObserver(()=>render());['fA','fB','fC','fC2','fD','fE','fF','fX','fS','fS2'].forEach(id=>ro.observe($(id)));
+const ro=new ResizeObserver(()=>render());['fA','fB','fC','fC2','fD','fE','fF','fX','fS','fS2','fS3'].forEach(id=>ro.observe($(id)));
 route();lay();
 }
 </script>
