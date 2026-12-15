@@ -46,6 +46,24 @@ nav.scroll a:hover{border-color:var(--p2)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;user-select:none;cursor:grab}
 #fF>svg{cursor:default}
 .fig.v>svg{touch-action:none}
+.figcol{z-index:4}
+.figcol.stk{position:sticky;top:calc(var(--hd,66px) + 10px)}
+.ftabs{display:none;gap:6px;flex-wrap:wrap}
+.ftabs button{font:600 14px 'Archivo Narrow',sans-serif;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+.ftabs button[aria-pressed=true]{background:var(--p2);border-color:var(--p2);color:var(--bg)}
+.key{margin:0;padding:12px 14px;list-style:none;display:grid;gap:7px;font-size:14px;border:1px solid var(--rule);border-radius:6px}
+.key li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
+.key .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px sans-serif}
+.key .z{background:color-mix(in srgb,var(--ok) 25%,var(--bg));border:1px solid var(--ok);border-radius:4px}
+a.go{font-weight:600;color:var(--p2)}
+.answer button.try{justify-self:start;font:600 14px 'Archivo Narrow',sans-serif;padding:7px 14px;border-radius:6px;border:1px solid var(--p2);background:var(--p2f);color:var(--p2);cursor:pointer}
+@media(max-width:1150px){
+ .figcol.stk{top:var(--hd,60px);background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--rule);box-shadow:0 10px 14px -14px rgb(0 0 0/.45)}
+ .figcol.stk .fig{height:min(36vh,340px);min-height:200px}
+ .figcol.multi .ftabs{display:flex}
+ .figcol.multi [data-fi]:not(.fon){display:none}
+ .moved{margin-top:4px}
+}
 .cap{display:flex;justify-content:space-between;gap:10px;font:600 14px 'Archivo Narrow',sans-serif;color:var(--mute);margin-bottom:-6px}
 svg text{font:500 13px 'Archivo Narrow',sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .status{border-left:6px solid var(--c,var(--ok));padding:10px 14px;font-size:17px;line-height:1.35;background:var(--bg);box-shadow:0 0 0 1px var(--rule) inset}
@@ -231,21 +249,34 @@ a{color:var(--p2)}
 <section class="view band" id="adosamiento" hidden><div class="in">
 <h2>Adosamiento</h2>
 <p class="lead">Adosar es construir pegado al deslinde del vecino, sin separación. Se permite con un límite de largo, un límite de altura y un muro que resista el fuego.</p>
+<div class="answer" style="margin-bottom:14px"><h3>¿Cuánto más se puede adosar si el vecino lo autoriza?</h3>
+<p>Sin autorización, el adosamiento llega al <b>40 % del deslinde común</b>. Si el dueño del terreno vecino lo autoriza por escrito, con firma ante notario, se puede pasar de ese 40 %, y la OGUC no fija otro tope: se puede adosar <b>todo el largo del deslinde, menos el antejardín</b>.</p>
+<p>La autorización solo libera el largo. Se mantienen el alto máximo de 3,50 m en el deslinde, la envolvente de 45°, el muro de adosamiento de 2,00 m como mínimo con resistencia F-60 hasta la cubierta, y que las aguas lluvia no caigan al vecino. El Plan Regulador puede además fijar una distancia a la línea de edificación o prohibir adosar en terrenos de más de 500 m².</p>
+<p>Hay un caso en que no hace falta la firma: si la casa vecina ya tiene aprobado un adosamiento más largo en ese deslinde, el tuyo puede llegar hasta ese largo, sin pasarlo.</p>
+<p class="note">Conviene que la autorización indique el largo y la altura que se adosan y que la firme quien figura como dueño del terreno vecino. El MINVU propuso cambiar la firma ante notario por una declaración jurada simple, pero mientras ese cambio no se publique, se pide notario.</p></div>
 <div class="g">
  <div class="figcol">
   <div class="cap"><span>Planta · calle a la izquierda, vecino arriba</span><span>arrastra ↔ el largo</span></div><div class="fig sm" id="fC"><svg id="svC" role="img" aria-label="Planta del adosamiento a lo largo del deslinde"></svg></div>
-  <div class="cap"><span>Corte transversal del adosamiento</span><span>arrastra ↕ el lado interior</span></div><div class="fig sm v" id="fC2"><svg id="svC2" role="img" aria-label="Corte del adosamiento con la envolvente de 45 grados"></svg></div>
+  <div class="cap"><span>Corte transversal · vecino a la izquierda</span><span>arrastra ↕ el lado interior</span></div><div class="fig sm v" id="fC2"><svg id="svC2" role="img" aria-label="Corte del adosamiento con la envolvente de 45 grados"></svg></div>
  </div>
  <div class="side"><div class="status" id="stC"></div><div class="ctl" id="cC"></div><dl class="figs" id="fgC"></dl>
+ <ol class="key" aria-label="Cómo leer el corte">
+  <li><span class="n">1</span><span><b>Muro de adosamiento:</b> 2,00 m de alto como mínimo, resistencia F-60 y hasta la cubierta del adosado.</span></li>
+  <li><span class="n">2</span><span><b>Alto en el deslinde:</b> la construcción llega hasta 3,50 m pegada al vecino.</span></li>
+  <li><span class="n">3</span><span><b>Línea de 45°:</b> desde ese punto el volumen tiene que quedar bajo una línea inclinada hacia tu terreno: por cada metro que entras, puedes subir un metro.</span></li>
+  <li><span class="n">4</span><span><b>Aguas lluvia:</b> se recogen con canaleta y se llevan a tu terreno, nunca al del vecino.</span></li>
+  <li><span class="n z"></span><span>La <b>zona verde</b> es donde puede ir el adosado. Lo que sale de ella aparece rayado en rojo.</span></li>
+ </ol>
  <ul class="t">
-  <li>Largo: hasta el 40 % del deslinde común. Si en ese deslinde ya hay una construcción pareada o continua, ese tramo se descuenta antes de calcular. Con autorización del vecino ante notario se puede pasar del 40 %.</li>
+  <li>Largo: hasta el 40 % del deslinde común. Si en ese deslinde ya hay una construcción pareada o continua, ese tramo se descuenta antes de calcular.</li>
+  <li>Con autorización expresa del dueño del terreno vecino, firmada ante notario, se puede pasar del 40 % y llegar a todo el largo del deslinde fuera del antejardín. El alto, la envolvente de 45° y el muro F-60 no cambian.</li>
   <li>Altura: máximo 3,50 m en el deslinde, y el volumen debe caber en una envolvente de 45° que parte a esa altura.</li>
   <li>Muro de adosamiento de 2,00 m de alto como mínimo y resistencia F-60.</li>
-  <li>Las ventanas sobre ese muro con el borde inferior a menos de 1,80 m del piso deben cumplir el distanciamiento de la lámina anterior.</li>
+  <li>Las ventanas sobre ese muro con el borde inferior a menos de 1,80 m del piso deben cumplir el distanciamiento. Con el borde a 1,80 m o más, no lo piden: <a class="go" href="#ventanas-altas">ver Ventanas altas en el 2º piso</a>.</li>
   <li>Un estacionamiento abierto y cubierto puede adosarse en todo el largo, menos en el antejardín, con cubierta de hasta 2,50 m.</li>
   <li>En casas pareadas, la misma envolvente de 45° desde 3,50 m en el medianero se aplica al 2º piso que se amplía. Si la casa vecina ya tiene aprobado un muro más alto, se puede llegar hasta esa altura.</li>
  </ul>
- <p class="cite">OGUC art. 2.6.2 · Circular DDU 414 (cálculo del 40 %) · Circular DDU 148 (pareadas)</p></div>
+ <p class="cite">OGUC art. 2.6.2 · Circular DDU 414 (cálculo del 40 %) · Circular DDU 148 (pareadas) · Propuesta MINVU de desnotarización (en consulta)</p></div>
 </div></div></section>
 
 <section class="view band" id="ventanas" hidden><div class="in">
@@ -254,7 +285,8 @@ a{color:var(--p2)}
 <div class="answer" style="margin-bottom:14px"><h3>¿Y las ventanas del primer piso?</h3>
 <p>Piden lo mismo que en el segundo piso: <b>3,00 m del deslinde como mínimo</b> (4,00 m si el edificio pasa de 7 m de alto). La OGUC no tiene una regla más suave para el primer piso, y el Código Civil pide los mismos 3 m para cualquier ventana que dé vista al vecino.</p>
 <p>Un cierro o muro divisorio de 2 m entre las dos casas <b>no reduce</b> esa distancia. Si la fachada queda a menos de 3 m, va sin ventanas: entonces basta con 1,40 m si la casa mide hasta 3,5 m de alto, o 2,50 m si mide hasta 7 m.</p>
-<p>Las únicas salidas son una ventana en un muro adosado con permiso del vecino y considerada en el cálculo estructural, o un vano por sobre el muro de adosamiento con el borde a 1,80 m o más del piso.</p></div>
+<p>Las únicas salidas son una ventana en un muro adosado con permiso del vecino y considerada en el cálculo estructural, o un vano por sobre el muro de adosamiento con el borde a 1,80 m o más del piso.</p>
+<p><a class="go" href="#ventanas-altas">¿Ventanas altas en el 2º piso? Ver cuándo la fachada puede ir más cerca del vecino</a></p></div>
 <div class="g">
  <div class="figcol"><div class="cap"><span>Corte · vecino a la izquierda</span><span>arrastra ↔ el muro · ↕ el antepecho</span></div><div class="fig v" id="fD"><svg id="svD" role="img" aria-label="Corte con una ventana frente al deslinde"></svg></div>
  <ul class="verd" id="vdD"></ul></div>
@@ -274,7 +306,10 @@ a{color:var(--p2)}
 <section class="view band" id="ventanas-altas" hidden><div class="in">
 <h2>Ventanas altas en el 2º piso</h2>
 <p class="lead">Una ventana con el borde inferior sobre 1,80 m del piso no deja mirar hacia abajo. Aun así, la OGUC la libera del distanciamiento solo en dos casos: en el techo y sobre un muro de adosamiento. En un muro común sigue pidiendo 3 m.</p>
-<div class="answer"><h3>Respuesta corta</h3>
+<div class="answer"><h3>¿Se puede acercar la fachada al vecino con ventanas altas?</h3>
+<p><b>Sí, pero solo si esa parte del 2º piso se construye como adosamiento.</b> Ahí la ventana que queda sobre el muro de adosamiento, con el borde a 1,80 m o más del piso, no pide distanciamiento. El 2º piso tiene que quedar bajo la envolvente de 45° que parte a 3,50 m en el deslinde, así que se retira del deslinde lo que su altura pase de 3,50 m: si mide 6,00 m de alto, puede quedar a 2,50 m en vez de 3,00 m. Además cuenta dentro del largo adosado (40 % del deslinde, o más con la firma del vecino).</p>
+<button type="button" class="try" data-preset='{"xT":"ados","xS":1.8,"xD":2.5,"xH":6}'>Probar este caso en el dibujo</button>
+<h3 style="margin-top:6px">En un muro común</h3>
 <p>En un muro vertical común del 2º piso, la altura del antepecho no cambia la distancia: con ventanas va a <b>3,00 m del deslinde</b>, o a 4,00 m si el edificio pasa de 7 m de alto. Si ese muro no tiene ventanas, puede ir a 2,50 m.</p>
 <p>A menos de 3 m solo se aceptan ventanas en el plano del techo con el borde sobre 1,80 m, o ventanas sobre un muro de adosamiento con el borde a 1,80 m o más. El Código Civil no tiene la regla de 1,80 m: ahí lo seguro es la ventana solo de luz, con el borde a 3 m del piso, reja de hierro y malla.</p></div>
 <div class="g">
@@ -508,36 +543,50 @@ function drawC(){const sv=$('svC'),W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)
  const x0=S.aS,x1=S.aS+S.aL,xm=Math.min(x1,S.aS+c.maxL);
  if(S.aL>0)o+=R(x0,fr-b,x1,fr,'style="fill:var(--p2f);stroke:var(--p2);stroke-width:2.5"');
  if(!c.okL)o+=R(xm,fr-b,x1,fr,'style="fill:url(#HL);stroke:var(--bad);stroke-width:1.5"');
- if(!c.est&&!S.aN){const xl=S.aS+c.maxL;if(xl<=fo)o+=L(xl,fr-b-.5,xl,fr+.5,'style="stroke:var(--ras);stroke-width:2"')+Tx(xl,fr-b-.5,'40 %','text-anchor="middle" style="fill:var(--ras);font-weight:600"',0,14)}
+ if(!c.est){const xl=S.aS+.4*c.base;if(xl<=fo)o+=L(xl,fr-b-.5,xl,fr+.5,`style="stroke:var(--ras);stroke-width:2${S.aN?';stroke-dasharray:5 4':''}"`)+Tx(xl,fr-b-.5,S.aN?'40 % sin firma':'40 %','text-anchor="middle" style="fill:var(--ras);font-weight:600"',0,14)}
  if(S.aL>0)o+=dimH(x0,x1,fr+1.15,f(S.aL)+' m · '+f(c.pct,0)+' %',c.okL?'var(--ok)':'var(--bad)');
  o+=dimH(0,fo,-.85,'deslinde común '+f(fo)+' m','var(--mute)');
  sv.innerHTML=o;}
 function drawC2(){const sv=$('svC2'),W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;
- const c=calcC(),b=S.aB,yT=7.6;
- const m=mapper(W,H,-2.4,6.6,-.5,yT,6);M.C2=m;const {R,P,L,Tx,dimV,pts}=kit(m);
- const env=[[0,0],[0,3.5],[yT-3.5,yT],[12,yT],[12,0]],out=[[-9,-1],[0,-1],[0,3.5],[yT-3.5+1e-3,yT+.01],[-9,yT+1]];
- const lim=c.est?[[0,0],[0,2.5],[12,2.5],[12,0]]:env;
- let o=DEFS+`<defs><clipPath id="cC"><polygon points="${pts(lim)}"/></clipPath><clipPath id="cCo"><polygon points="${pts([[0,-1],[0,40],[20,40],[20,-1]])}"/></clipPath></defs>`;
- o+=L(-2.4,0,6.6,0,'style="stroke:var(--ink);stroke-width:2"');
- o+=R(-2.3,0,-.25,2.6,'style="fill:none;stroke:var(--p1);stroke-dasharray:5 4"')+Tx(-1.3,1.2,'Vecino','text-anchor="middle" style="fill:var(--mute)"');
+ const c=calcC(),b=S.aB,yT=7.6,xR=7.2,est=c.est;
+ const m=mapper(W,H,-2.9,xR,-.9,yT,8);M.C2=m;const {R,P,L,Tx,dimH,dimV,X,Y,pts}=kit(m);
+ const n1=v=>v.toFixed(1);
+ const num=(x,y,t,dx=0,dy=0)=>`<circle cx="${n1(X(x)+dx)}" cy="${n1(Y(y)+dy)}" r="10" style="fill:var(--ink)"/><text x="${n1(X(x)+dx)}" y="${n1(Y(y)+dy+4)}" text-anchor="middle" style="fill:var(--bg);stroke:none;font-weight:700;font-size:12px">${t}</text>`;
+ const lim=est?[[0,0],[0,2.5],[xR,2.5],[xR,0]]:[[0,0],[0,3.5],[yT-3.5,yT],[xR,yT],[xR,0]];
+ let o=DEFS+`<defs><clipPath id="cC"><polygon points="${pts(lim)}"/></clipPath></defs>`;
+ o+=P(lim,'style="fill:color-mix(in srgb,var(--ok) 11%,transparent);stroke:none"');
+ o+=R(-2.9,-.9,xR,0,'style="fill:var(--panel)"');
+ o+=Tx(-1.45,-.5,'Terreno vecino','text-anchor="middle" style="fill:var(--mute)"',0,4)+Tx(3.6,-.5,'Tu terreno','text-anchor="middle" style="fill:var(--mute)"',0,4);
+ o+=P([[-2.7,0],[-2.7,2.2],[-1.55,2.9],[-.45,2.2],[-.45,0]],'style="fill:var(--p1f);stroke:var(--p1)"')+Tx(-1.57,1,'Casa','text-anchor="middle" style="fill:var(--mute)"')+Tx(-1.57,1,'vecina','text-anchor="middle" style="fill:var(--mute)"',0,15);
+ o+=P([[3.4,0],[3.4,2.5],[xR,2.5],[xR,0]],'style="fill:var(--p1f);stroke:var(--p1)"')+Tx((3.4+xR)/2,1.1,'Casa existente','text-anchor="middle" style="fill:var(--mute)"');
+ o+=L(-2.9,0,xR,0,'style="stroke:var(--ink);stroke-width:2"');
+ o+=L(0,-.9,0,yT,'style="stroke:var(--mute);stroke-dasharray:6 4"')+Tx(0,yT,'Deslinde','text-anchor="end" style="font-weight:600"',-6,12);
+ if(!est)o+=Tx(5.3,yT-.55,'zona permitida','text-anchor="middle" style="fill:var(--ok);font-weight:600"');
  const blk=[[0,0],[b,0],[b,S.aHi],[0,S.aHd]];
  o+=P(blk,'style="fill:url(#HL);stroke:var(--bad);stroke-width:1.5"');
  o+=`<g clip-path="url(#cC)">${P(blk,'style="fill:var(--p2f);stroke:var(--p2);stroke-width:2.5"')}</g>`;
- o+=R(-.22,0,0,c.muro,'style="fill:var(--ink)"')+Tx(-.3,c.muro,'muro F-60','text-anchor="end" style="font-weight:600"',0,-4)+Tx(-.3,c.muro,'mín. 2,00','text-anchor="end" style="fill:var(--mute)"',0,12);
- if(c.est)o+=L(0,2.5,6.4,2.5,'style="stroke:var(--ras);stroke-width:2.2"')+Tx(6.4,2.5,'cubierta máx. 2,50','text-anchor="end" style="fill:var(--ras);font-weight:600"',0,-6);
- else{o+=`<polyline points="${pts([[0,0],[0,3.5],[yT-3.5,yT]])}" style="fill:none;stroke:var(--ras);stroke-width:2.2"/>`+`<circle cx="${m.X(0)}" cy="${m.Y(3.5)}" r="4" style="fill:var(--ras)"/>`;
-  o+=Tx(2.6,6.1,'envolvente 45°','style="fill:var(--ras);font-weight:600"',8,0);}
  o+=Tx(b/2,Math.min(S.aHd,S.aHi)/2,'Adosado','text-anchor="middle" style="fill:var(--p2);font-weight:600"',0,4);
+ if(est){o+=L(0,2.5,xR-.1,2.5,'style="stroke:var(--ras);stroke-width:2.2"')+Tx(xR-.1,2.5,'cubierta máx. 2,50','text-anchor="end" style="fill:var(--ras);font-weight:600"',0,-6)+Tx(0,1.4,'sin muro de adosamiento','text-anchor="end" style="fill:var(--mute)"',-8,0);}
+ else{
+  o+=`<polyline points="${pts([[0,0],[0,3.5],[yT-3.5,yT]])}" style="fill:none;stroke:var(--ras);stroke-width:2.6"/>`;
+  const cx=X(0),cy=Y(3.5),r=30;
+  o+=`<path d="M${n1(cx)},${n1(cy-r)} A${r},${r} 0 0 1 ${n1(cx+r*Math.SQRT1_2)},${n1(cy-r*Math.SQRT1_2)}" style="fill:none;stroke:var(--ras);stroke-width:1.5"/><text x="${n1(cx+8)}" y="${n1(cy-r-5)}" style="fill:var(--ras);font-weight:700">45°</text>`;
+  o+=`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="4.5" style="fill:var(--ras)"/>`+Tx(0,3.5,'3,50 máx.','text-anchor="end" style="fill:var(--ras);font-weight:700"',-30,4);
+  o+=R(-.2,0,0,c.muro,'style="fill:var(--ink)"');
+  const lo=S.aHd<=S.aHi,xg=lo?0:b,yg=Math.min(S.aHd,S.aHi);
+  o+=`<path d="M${n1(X(xg)+(lo?2:-12))},${n1(Y(yg)-3)} v7 h10 v-7" style="fill:none;stroke:var(--p2);stroke-width:2.2"/>`;
+  o+=num(0,c.muro/2,1,-16,0)+num(0,3.5,2,-16,0)+num(1.9,5.4,3,-14,-12)+num(xg,yg,4,lo?7:-7,-20);
+ }
  o+=dimV(b+.3,0,S.aHi,f(S.aHi),c.okI?'var(--p2)':'var(--bad)',1);
- o+=dimV(.35,0,S.aHd,f(S.aHd),c.okH?'var(--p2)':'var(--bad)',1);
- o+=L(0,0,0,yT,'style="stroke:var(--mute);stroke-dasharray:6 4"');
+ if(S.aHd>1.2)o+=dimV(.4,0,S.aHd,f(S.aHd),c.okH?'var(--p2)':'var(--bad)',1);
+ o+=dimH(0,b,-.62,f(b)+' m','var(--p2)');
  sv.innerHTML=o;}
 function readC(){const c=calcC(),bad=[];
  if(!c.okL)bad.push(`el largo pasa ${f(S.aL-c.maxL)} m del máximo (${f(c.maxL)} m)`);
  if(!c.okH)bad.push(`en el deslinde mide ${f(S.aHd)} m y el máximo es ${f(c.hLim)} m`);
  if(!c.okI)bad.push(`el lado interior sale ${f(S.aHi-c.hiLim)} m de ${c.est?'la cubierta máxima':'la envolvente de 45°'}`);
- ST('stC',bad.length?'no':'ok',bad.length?`<b>No cumple:</b> ${bad.join('; ')}.`:`<b>Cumple.</b> ${c.est?'El estacionamiento abierto puede ir en todo el largo fuera del antejardín.':S.aN?'Con autorización notarial del vecino el largo puede pasar del 40 %.':'Quedan '+f(c.maxL-S.aL)+' m de largo disponibles para adosar.'}`);
- FG('fgC',[['Largo adosado',f(S.aL)+' m',c.okL?'good':'no',f(c.pct,0)+' % del deslinde'+(S.aP>0?' (sin el pareo)':'')],['Largo máximo',c.est||S.aN?'todo el deslinde':f(c.maxL)+' m','',c.est?'fuera del antejardín':S.aN?'con autorización notarial':'40 % de '+f(c.base)+' m'],['Alto en el deslinde',f(S.aHd)+' m',c.okH?'good':'no','máximo '+f(c.hLim)],['Alto permitido adentro',f(c.hiLim)+' m',c.okI?'good':'no',c.est?'cubierta de estacionamiento':'3,50 + '+f(S.aB)+' (45°)'],['Superficie adosada',f(S.aL*S.aB,1)+' m²','',f(S.aL)+' × '+f(S.aB)]]);}
+ ST('stC',bad.length?'no':'ok',bad.length?`<b>No cumple:</b> ${bad.join('; ')}.`:`<b>Cumple.</b> ${c.est?'El estacionamiento abierto puede ir en todo el largo fuera del antejardín.':S.aN?(S.aL<=.4*c.base+.004?'Con este largo ('+f(c.pct,0)+' %) no hace falta la firma del vecino: está dentro del 40 %.':'Con la firma del vecino ante notario puede llegar hasta el fondo, fuera del antejardín. Quedan '+f(c.maxL-S.aL)+' m.'):'Quedan '+f(c.maxL-S.aL)+' m de largo disponibles para adosar.'}`);
+ FG('fgC',[['Largo adosado',f(S.aL)+' m',c.okL?'good':'no',f(c.pct,0)+' % del deslinde'+(S.aP>0?' (sin el pareo)':'')],['Largo máximo',c.est||S.aN?'todo el deslinde':f(c.maxL)+' m','',c.est?'fuera del antejardín':S.aN?'con firma del vecino, fuera del antejardín':'40 % de '+f(c.base)+' m'],['Alto en el deslinde',f(S.aHd)+' m',c.okH?'good':'no','máximo '+f(c.hLim)],['Alto permitido adentro',f(c.hiLim)+' m',c.okI?'good':'no',c.est?'cubierta de estacionamiento':'3,50 + '+f(S.aB)+' (45°)'],['Superficie adosada',f(S.aL*S.aB,1)+' m²','',f(S.aL)+' × '+f(S.aB)]]);}
 
 /* ---------- Ventanas ---------- */
 function calcD(){const fl=(+S.wF-1)*PP,d=S.wD,s=S.wS,onD=d<=.05,med=onD&&S.wM==='medianero',req=S.wH>7?4:3;
@@ -748,7 +797,7 @@ addEventListener('hashchange',route);
 const CT={
  cA:[['a1','Frente de la ampliación a la línea oficial (m)','r',0,8,.05]],
  cB:[['d2','Distancia al deslinde (m)','r',0,6,.05],['h2','Altura de la ampliación (m)','r',2,12,.05],['v2','La fachada hacia el deslinde tiene ventanas','c']],
- cC:[['aT','Qué se adosa','s',[['cerrado','Recinto cerrado'],['estac','Estacionamiento abierto y cubierto']]],['aL','Largo adosado (m)','r',0,40,.05],['aS','Empieza a (m de la línea oficial)','r',0,40,.05],['aB','Profundidad desde el deslinde (m)','r',1,3,.05],['aHd','Alto en el deslinde (m)','r',1.5,4.5,.05],['aHi','Alto en el lado interior (m)','r',1.5,7,.05],['aP','Deslinde ya ocupado por el pareo (m)','n',0,40,.1],['aN','El vecino autoriza más largo ante notario','c']],
+ cC:[['aT','Qué se adosa','s',[['cerrado','Recinto cerrado'],['estac','Estacionamiento abierto y cubierto']]],['aL','Largo adosado (m)','r',0,40,.05],['aS','Empieza a (m de la línea oficial)','r',0,40,.05],['aB','Profundidad desde el deslinde (m)','r',1,3,.05],['aHd','Alto en el deslinde (m)','r',1.5,4.5,.05],['aHi','Alto en el lado interior (m)','r',1.5,7,.05],['aP','Deslinde ya ocupado por el pareo (m)','n',0,40,.1],['aN','El vecino autoriza pasar del 40 % (firma ante notario)','c']],
  cD:[['wD','Distancia del muro al deslinde (m)','r',0,6,.05],['wS','Antepecho: borde inferior sobre el piso (m)','r',0,3.5,.05],['wF','Piso','s',[['1','1er piso'],['2','2º piso']]],['wT','Tipo de ventana','s',[['vista','Ventana común (da vista)'],['luz','Ventana de luz fija, con reja y malla']]],['wM','El muro en el deslinde es','s',[['propio','Muro propio, no medianero'],['medianero','Muro medianero (compartido)']]],['wH','Altura del edificio (m)','r',2.5,10,.05],['wA','La ventana está en un volumen adosado','c']],
  cE:[['mP','Pisos de la vivienda','s',[1,2,3,4,5,6].map(n=>[String(n),n+(n>1?' pisos':' piso')])],['mH2','Altura de la casa vecina (m)','r',2.4,14,.05],['mC','Mostrar como muro cortafuego','c']],
  cF:[['c1e','Huella existente, 1er piso (m²)','n',0,5000,1],['cte','Construido existente total (m²)','n',0,20000,1],['c1n','Ampliación en 1er piso (m²)','n',0,5000,1],['c2n','Ampliación en pisos altos (m²)','n',0,20000,1],['cH','Altura total proyectada (m)','n',0,80,.1]],
@@ -792,8 +841,31 @@ function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{fix()
  for(const fn of [drawA,readA,drawB,readB,drawC,drawC2,readC,drawD,readD,drawE,readE,drawF,readF,readG,drawX,readX,drawZ,ui]){try{fn()}catch(err){console.error(err)}}
  sync();save();})}
 $('rst').onclick=()=>{S={...DEF};render()};
+/* ---------- Dibujo a la vista mientras se mueven los controles ---------- */
+const NARROW=matchMedia('(max-width:1150px)');
+document.querySelectorAll('.view .g').forEach(g=>{
+ const fc=g.querySelector(':scope>.figcol'),sd=g.querySelector(':scope>.side');if(!fc||!sd||!fc.querySelector('.fig'))return;
+ const figs=[...fc.querySelectorAll(':scope>.fig')];
+ if(figs.length>1){fc.classList.add('multi');const tb=document.createElement('div');tb.className='ftabs';tb.setAttribute('role','group');tb.setAttribute('aria-label','Elegir dibujo');
+  const pick=i=>{fc.querySelectorAll('[data-fi]').forEach(e=>e.classList.toggle('fon',+e.dataset.fi===i));tb.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i))};
+  figs.forEach((fg,i)=>{const cp=fg.previousElementSibling;const nm=cp&&cp.classList.contains('cap')?cp.firstElementChild.textContent.split('·')[0].trim():'Dibujo '+(i+1);
+   fg.dataset.fi=i;if(cp&&cp.classList.contains('cap'))cp.dataset.fi=i;
+   const bt=document.createElement('button');bt.type='button';bt.textContent=nm;bt.onclick=()=>pick(i);tb.appendChild(bt)});
+  fc.prepend(tb);pick(0);}
+ const mk=e=>{const c=document.createComment('');e.before(c);return [e,c]};
+ g._lay={fc,sd,mov:[...fc.querySelectorAll(':scope>.verd,:scope>.legend,:scope>table')].map(mk),txt:[...sd.querySelectorAll(':scope>ul.t,:scope>p.cite')].map(mk)};});
+function lay(){const tp=document.querySelector('.top'),hd=tp?tp.offsetHeight:60;document.documentElement.style.setProperty('--hd',hd+'px');const nr=NARROW.matches;
+ document.querySelectorAll('.view .g').forEach(g=>{const o=g._lay;if(!o)return;
+  if(nr){const st=o.sd.querySelector(':scope>.status');let a=st;o.mov.forEach(([e])=>{e.classList.add('moved');if(a)a.after(e);else o.sd.prepend(e);a=e});
+   let z=g;o.txt.forEach(([e])=>{z.after(e);z=e});o.fc.classList.add('stk');}
+  else{[...o.mov,...o.txt].forEach(([e,c])=>{e.classList.remove('moved');c.after(e)});
+   const fh=o.fc.offsetHeight;o.fc.classList.toggle('stk',fh>0&&fh<innerHeight-hd-30);}})}
+let lr=0;const relay=()=>{cancelAnimationFrame(lr);lr=requestAnimationFrame(lay)};
+addEventListener('resize',relay);addEventListener('hashchange',()=>setTimeout(lay,0));NARROW.addEventListener('change',relay);
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-preset]');if(!bt)return;Object.assign(S,JSON.parse(bt.dataset.preset));render();
+ const fg=bt.closest('.view')?.querySelector('.fig');if(fg&&!NARROW.matches)fg.scrollIntoView({behavior:'smooth',block:'center'});else if(fg)fg.closest('.figcol').scrollIntoView({behavior:'smooth',block:'start'});});
 const ro=new ResizeObserver(()=>render());['fA','fB','fC','fC2','fD','fE','fF','fX'].forEach(id=>ro.observe($(id)));
-route();
+route();lay();
 }
 </script>
 </body>
